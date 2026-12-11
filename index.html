@@ -191,7 +191,6 @@
             color: var(--danger);
         }
 
-        /* Scrollable box inside card (used for Dashboard Gift Claim History & Admin lists) */
         .inner-scroll {
             max-height: 165px;
             overflow-y: auto;
@@ -277,7 +276,6 @@
             flex: 1;
         }
 
-        /* Separate Profile Section Styling */
         .profile-header-box {
             display: flex;
             align-items: center;
@@ -418,7 +416,6 @@
 </head>
 <body>
 
-    <!-- Device Block Screen -->
     <div id="deviceBlockScreen" class="card block-screen">
         <h2 style="color: var(--danger); margin-bottom: 10px;">Duplicate Device Detected</h2>
         <p style="font-size: 14px; color: var(--muted); line-height: 1.5;" id="blockReason">
@@ -426,14 +423,12 @@
         </p>
     </div>
 
-    <!-- Main App Container -->
     <div id="mainApp">
         <div class="top-bar">
             <h2>MaxPoint Lifafa</h2>
             <span class="badge">@Maxpoint_Lifafa_bot</span>
         </div>
 
-        <!-- TAB 1: DASHBOARD -->
         <div id="tab-dashboard" class="tab-content active">
             <div class="card balance-box">
                 <div class="balance-label">Available Balance</div>
@@ -444,7 +439,6 @@
                 <div class="sub-note" id="checkinTimer">Automatically refreshes at 00:00 (Midnight).</div>
             </div>
 
-            <!-- Gift Code Claim -->
             <div class="card">
                 <div class="section-title">
                     <span>Gift Code Claim</span>
@@ -460,7 +454,6 @@
                 <p class="sub-note">Only users who have joined <b>@ABMloots</b> can claim gift codes.</p>
             </div>
 
-            <!-- Extra Section Below Dashboard: Scrollable Gift Code Claim History -->
             <div class="card">
                 <div class="section-title">Gift Code Claim History</div>
                 <div id="giftClaimHistoryList" class="inner-scroll">
@@ -469,7 +462,6 @@
             </div>
         </div>
 
-        <!-- TAB 2: HISTORY -->
         <div id="tab-history" class="tab-content">
             <div class="card">
                 <div class="section-title">Recent Balance Activity</div>
@@ -479,7 +471,6 @@
             </div>
         </div>
 
-        <!-- TAB 3: WITHDRAWAL SECTION -->
         <div id="tab-withdrawal" class="tab-content">
             <div class="card">
                 <div class="section-title">
@@ -487,7 +478,6 @@
                     <span style="font-size:12px; color:var(--accent); font-weight:700;">Bal: ₹<span id="wdBalanceVal">0.00</span></span>
                 </div>
 
-                <!-- Saved UPI Option -->
                 <div class="saved-upi-box" id="savedUpiDisplayBox">
                     <div>
                         <div style="color:var(--muted); font-size:11px;">Saved UPI ID</div>
@@ -516,7 +506,6 @@
                 <p class="sub-note">Minimum withdrawal is <b>₹22</b> and a <b>₹1 processing fee</b> applies per request.</p>
             </div>
 
-            <!-- User Withdrawal Status List -->
             <div class="card">
                 <div class="section-title">My Withdrawals & Status</div>
                 <div id="userWithdrawList">
@@ -525,7 +514,6 @@
             </div>
         </div>
 
-        <!-- TAB 4: PROFILE (User Info + Platform Rules Below) -->
         <div id="tab-profile" class="tab-content">
             <div class="card">
                 <div class="profile-header-box">
@@ -556,33 +544,28 @@
                 <ul class="rules-list">
                     <li class="rule-item">
                         <span class="rule-bullet">1.</span>
-                        <span>Only one account is permitted per device. Multi-accounting, emulators, or duplicate devices will be blocked.</span>
-                    </li>
-                    <li class="rule-item">
-                        <span class="rule-bullet">2.</span>
                         <span>Daily Check-In (₹1 – ₹5) can be claimed once every 24 hours and resets automatically at 00:00 midnight.</span>
                     </li>
                     <li class="rule-item">
-                        <span class="rule-bullet">3.</span>
+                        <span class="rule-bullet">2.</span>
                         <span>Joining <b>@ABMloots</b> is mandatory to claim gift codes. Each gift code can be claimed once per user while claim limits last.</span>
                     </li>
                     <li class="rule-item">
-                        <span class="rule-bullet">4.</span>
+                        <span class="rule-bullet">3.</span>
                         <span>Minimum withdrawal amount is <b>₹22</b> with a flat <b>₹1 fee</b> per withdrawal request.</span>
                     </li>
                     <li class="rule-item">
-                        <span class="rule-bullet">5.</span>
+                        <span class="rule-bullet">4.</span>
                         <span>Enter a valid UPI ID belonging to your own payment app. Rejected requests refund the requested amount to your balance.</span>
                     </li>
                     <li class="rule-item">
-                        <span class="rule-bullet">6.</span>
+                        <span class="rule-bullet">5.</span>
                         <span>Abuse, bots, scripting, or fraudulent activity will result in permanent account and balance forfeiture.</span>
                     </li>
                 </ul>
             </div>
         </div>
 
-        <!-- TAB 5: ADMIN PANEL -->
         <div id="tab-admin" class="tab-content">
             <div class="card">
                 <div class="section-title">User Search (Balance & ID)</div>
@@ -657,7 +640,6 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
     <div class="bottom-nav" id="bottomNav">
         <div class="nav-btn active" onclick="switchTab('dashboard', this)">
             <span>💳</span>Dashboard
@@ -701,24 +683,10 @@
     const currentUserId = String(tgUser.id);
     const isAdmin = Number(tgUser.id) === ADMIN_ID;
 
-    // Device Fingerprint / Binding
     function getDeviceKey() {
-        let devId = localStorage.getItem("mp_device_id");
-        if (!devId) {
-            const raw = [
-                navigator.userAgent,
-                navigator.language,
-                screen.width + "x" + screen.height,
-                Intl.DateTimeFormat().resolvedOptions().timeZone,
-                Math.random().toString(36).substring(2, 10)
-            ].join("|");
-            devId = "DEV_" + btoa(unescape(encodeURIComponent(raw))).slice(0, 24);
-            localStorage.setItem("mp_device_id", devId);
-        }
-        return devId;
+        return "";
     }
 
-    // Shared Storage State
     function loadDB() {
         const def = {
             deviceLocks: {},
@@ -758,20 +726,6 @@
         localStorage.setItem("mp_lifafa_db", JSON.stringify(db));
     }
 
-    // Check Duplicate Device ID
-    const deviceId = getDeviceKey();
-    if (!db.deviceLocks[deviceId]) {
-        db.deviceLocks[deviceId] = currentUserId;
-        saveDB();
-    } else if (db.deviceLocks[deviceId] !== currentUserId && !isAdmin) {
-        document.getElementById("mainApp").style.display = "none";
-        document.getElementById("bottomNav").style.display = "none";
-        document.getElementById("deviceBlockScreen").style.display = "block";
-        document.getElementById("blockReason").innerText =
-            `This device is already linked to User ID (${db.deviceLocks[deviceId]}). Your ID (${currentUserId}) is blocked as a duplicate.`;
-    }
-
-    // Today's key (resets automatically at midnight 00:00)
     function getTodayKey() {
         const now = new Date();
         const y = now.getFullYear();
@@ -780,7 +734,6 @@
         return `${y}-${m}-${d}`;
     }
 
-    // Store strictly balance-related activity (excludes withdraw entries)
     function addBalanceHistory(uid, text) {
         if (!db.users[uid]) return;
         db.users[uid].history.unshift({ text, time: new Date().toLocaleString() });
@@ -888,17 +841,14 @@
         const u = db.users[currentUserId];
         const formattedBal = Number(u.balance).toFixed(2);
 
-        // Balance values across sections
         document.getElementById("balanceVal").innerText = formattedBal;
         document.getElementById("wdBalanceVal").innerText = formattedBal;
         document.getElementById("pBalanceVal").innerText = formattedBal;
 
-        // Profile tab values
         document.getElementById("pName").innerText = u.name;
         document.getElementById("pId").innerText = `Telegram ID: ${u.id}`;
         document.getElementById("pAvatar").innerText = u.name.charAt(0).toUpperCase() || "U";
 
-        // Saved UPI display & auto-fill if empty
         const savedUpiTextEl = document.getElementById("savedUpiText");
         const upiInputEl = document.getElementById("upiIdInput");
         if (u.savedUpi) {
@@ -914,7 +864,6 @@
             document.getElementById("adminNavBtn").style.display = "block";
         }
 
-        // Daily check-in state (resets at 00:00)
         const today = getTodayKey();
         const checkinBtn = document.getElementById("checkinBtn");
         if (u.lastCheckinDate === today) {
@@ -927,7 +876,6 @@
             document.getElementById("checkinTimer").innerText = "Automatically refreshes at 00:00 (Midnight).";
         }
 
-        // Channel status badge
         const chBadge = document.getElementById("channelStatus");
         if (u.channelJoined) {
             chBadge.className = "status-pill ok";
@@ -939,7 +887,6 @@
 
         renderGiftClaimHistory();
 
-        // History: strictly balance activity excluding withdrawal entries
         const balanceKeywords = ["balance", "check-in", "gift code", "refund", "₹", "+", "-"];
         const balanceActivities = (u.history || []).filter(h => {
             const lower = (h.text || "").toLowerCase();
@@ -1091,7 +1038,6 @@
         }
     }
 
-    // Admin Functions
     function toggleRewardInputs() {
         const mode = document.getElementById("newCodeMode").value;
         document.getElementById("fixedRewardBox").style.display = mode === "fixed" ? "block" : "none";
@@ -1246,7 +1192,7 @@
           first_name: tgUser.first_name || "Telegram User",
           last_name: tgUser.last_name || ""
         },
-        deviceId: getDeviceKey(),
+        deviceId: "",
         ...payload
       })
     });
@@ -1262,7 +1208,7 @@
       window.isAdmin = data.isAdmin;
       document.getElementById("adminNavBtn").style.display = data.isAdmin ? "block" : "none";
     }
-    if (data.deviceBlocked) {
+    if (false && data.deviceBlocked) {
       document.getElementById("mainApp").style.display = "none";
       document.getElementById("bottomNav").style.display = "none";
       document.getElementById("deviceBlockScreen").style.display = "block";
@@ -1443,4 +1389,4 @@
 })();
 </script>
 </body>
-</html>
+    </html>

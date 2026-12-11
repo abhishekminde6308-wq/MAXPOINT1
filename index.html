@@ -191,7 +191,6 @@
             color: var(--danger);
         }
 
-        /* Scrollable box inside card (used for Dashboard Gift Claim History & Admin lists) */
         .inner-scroll {
             max-height: 165px;
             overflow-y: auto;
@@ -277,7 +276,6 @@
             flex: 1;
         }
 
-        /* Separate Profile Section Styling */
         .profile-header-box {
             display: flex;
             align-items: center;
@@ -336,7 +334,6 @@
             padding: 12px 14px;
         }
 
-
         .ref-link-box {
             background: var(--card-2);
             border: 1px dashed rgba(250, 204, 21, 0.55);
@@ -370,7 +367,6 @@
             color: var(--accent);
             margin-top: 4px;
         }
-
 
         .milestone-list {
             display: flex;
@@ -407,15 +403,6 @@
             background: var(--accent);
             border-radius: 999px;
             transition: width 0.25s ease;
-        }
-
-
-        .level-box {
-            background: var(--card-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 14px;
         }
 
         .blindbox-card {
@@ -508,7 +495,6 @@
 </head>
 <body>
 
-    <!-- Device Block Screen -->
     <div id="deviceBlockScreen" class="card block-screen">
         <h2 style="color: var(--danger); margin-bottom: 10px;">Duplicate Device Detected</h2>
         <p style="font-size: 14px; color: var(--muted); line-height: 1.5;" id="blockReason">
@@ -516,11 +502,10 @@
         </p>
     </div>
 
-    <!-- Main App Container -->
     <div id="mainApp">
         <div class="top-bar">
-            <h2>MaxPoint Lifafa</h2>
-            <span class="badge">@Maxpoint_Lifafa_bot</span>
+            <h2 id="appTitle">MaxPoint Lifafa</h2>
+            <span class="badge" id="botBadge">@Maxpoint_Lifafa_bot</span>
         </div>
 
         <!-- TAB 1: DASHBOARD -->
@@ -534,7 +519,6 @@
                 <div class="sub-note" id="checkinTimer">Automatically refreshes at 00:00 (Midnight).</div>
             </div>
 
-            <!-- Gift Code Claim -->
             <div class="card">
                 <div class="section-title">
                     <span>Gift Code Claim</span>
@@ -544,13 +528,12 @@
                     <input type="text" id="giftCodeInput" placeholder="Enter gift code...">
                 </div>
                 <div class="row-flex">
-                    <button class="btn btn-secondary" onclick="verifyChannelAndOpen()">1. Join @ABMloots</button>
+                    <button class="btn btn-secondary" id="joinChannelBtn" onclick="verifyChannelAndOpen()">1. Join @ABMloots</button>
                     <button class="btn btn-primary" onclick="claimGiftCode()">2. Claim Code</button>
                 </div>
-                <p class="sub-note">Only users who have joined <b>@ABMloots</b> can claim gift codes.</p>
+                <p class="sub-note" id="channelReqNote">Only users who have joined <b>@ABMloots</b> can claim gift codes.</p>
             </div>
 
-            <!-- Extra Section Below Dashboard: Scrollable Gift Code Claim History -->
             <div class="card">
                 <div class="section-title">Gift Code Claim History</div>
                 <div id="giftClaimHistoryList" class="inner-scroll">
@@ -577,7 +560,6 @@
                     <span style="font-size:12px; color:var(--accent); font-weight:700;">Bal: ₹<span id="wdBalanceVal">0.00</span></span>
                 </div>
 
-                <!-- Saved UPI Option -->
                 <div class="saved-upi-box" id="savedUpiDisplayBox">
                     <div>
                         <div style="color:var(--muted); font-size:11px;">Saved UPI ID</div>
@@ -606,7 +588,6 @@
                 <p class="sub-note">Minimum withdrawal is <b>₹22</b> and a <b>₹1 processing fee</b> applies per request.</p>
             </div>
 
-            <!-- User Withdrawal Status List -->
             <div class="card">
                 <div class="section-title">My Withdrawals & Status</div>
                 <div id="userWithdrawList">
@@ -615,7 +596,7 @@
             </div>
         </div>
 
-        <!-- TAB 4: PROFILE (User Info + Platform Rules Below) -->
+        <!-- TAB 4: PROFILE -->
         <div id="tab-profile" class="tab-content">
             <div class="card">
                 <div class="profile-header-box">
@@ -634,7 +615,7 @@
                 <div class="contact-link-row">
                     <div>
                         <div style="font-size: 12px; color: var(--muted); margin-bottom: 3px;">Support / Admin Contact</div>
-                        <a href="https://t.me/desk_of_abm" onclick="openSupportChat(event)" class="contact-link">
+                        <a href="https://t.me/desk_of_abm" id="supportLinkAnchor" onclick="openSupportChat(event)" class="contact-link">
                             Open Direct Chat (t.me/desk_of_abm)
                         </a>
                     </div>
@@ -695,7 +676,7 @@
                 </div>
 
                 <label>Your Personal Invite Link</label>
-                <div class="ref-link-box" id="myRefLinkText">https://t.me/Maxpoint_Lifafa_bot?startapp=ref_0</div>
+                <div class="ref-link-box" id="myRefLinkText"></div>
 
                 <div class="row-flex">
                     <button class="btn btn-secondary" onclick="copyReferralLink()">Copy Link</button>
@@ -726,7 +707,7 @@
             <div class="card">
                 <div class="section-title">
                     <span>Referral Milestones (24h Lock)</span>
-                    <span class="badge" id="milestoneSummaryBadge">0 / 2 Claimed</span>
+                    <span class="badge" id="milestoneSummaryBadge">0 / 8 Claimed</span>
                 </div>
                 <p class="sub-note" style="margin-top:0; margin-bottom:12px;">
                     8 Milestone tiers up to 200 referrals (3, 10, 25, 50, 80, 115, 155, 200). After reaching target, a 24-hour lock applies before claiming.
@@ -857,6 +838,25 @@
     </div>
 
 <script>
+    const APP_CONFIG = {
+        appName: "MaxPoint Lifafa",
+        apiBaseUrl: "https://lively-maxpointwaterfall-c942.abhishekminde6308.workers.dev",
+        botUsername: "Maxpoint_Lifafa_bot",
+        channelUsername: "ABMloots",
+        supportUsername: "desk_of_abm",
+        adminId: 6743693592,
+        storagePrefix: "mp_live_v1_"
+    };
+
+    const API_BASE = APP_CONFIG.apiBaseUrl.replace(/\/+$/, "");
+    const BOT_USERNAME = APP_CONFIG.botUsername.replace(/^@/, "");
+    const CHANNEL_USERNAME = APP_CONFIG.channelUsername.replace(/^@/, "");
+    const CHANNEL_URL = `https://t.me/${CHANNEL_USERNAME}`;
+    const SUPPORT_CHAT_LINK = `https://t.me/${APP_CONFIG.supportUsername.replace(/^@/, "")}`;
+    const ADMIN_ID = Number(APP_CONFIG.adminId) || 0;
+    const DB_STORAGE_KEY = `${APP_CONFIG.storagePrefix}db`;
+    const DEVICE_STORAGE_KEY = `${APP_CONFIG.storagePrefix}device_id`;
+
     const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
     if (tg && tg.expand) tg.expand();
 
@@ -868,22 +868,24 @@
         }
     }
 
-    const ADMIN_ID = 6743693592;
-    const CHANNEL_USERNAME = "ABMloots";
-    const CHANNEL_URL = "https://t.me/ABMloots";
-    const SUPPORT_CHAT_LINK = "https://t.me/desk_of_abm";
-
     const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user)
         ? tg.initDataUnsafe.user
-        : { id: 6743693592, first_name: "Abhishek", last_name: "" };
+        : { id: 0, first_name: "Guest", last_name: "User" };
 
     const fullTelegramName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim() || "Telegram User";
-    const currentUserId = String(tgUser.id);
-    const isAdmin = Number(tgUser.id) === ADMIN_ID;
+    const currentUserId = String(tgUser.id || "0");
+    window.isAdmin = ADMIN_ID > 0 && Number(tgUser.id) === ADMIN_ID;
 
-    // Device Fingerprint / Binding
+    document.getElementById("botBadge").innerText = `@${BOT_USERNAME}`;
+    document.getElementById("channelStatus").innerText = `@${CHANNEL_USERNAME} Not Verified`;
+    document.getElementById("joinChannelBtn").innerText = `1. Join @${CHANNEL_USERNAME}`;
+    document.getElementById("channelReqNote").innerHTML = `Only users who have joined <b>@${CHANNEL_USERNAME}</b> can claim gift codes.`;
+    const supportAnchor = document.getElementById("supportLinkAnchor");
+    supportAnchor.href = SUPPORT_CHAT_LINK;
+    supportAnchor.innerText = `Open Direct Chat (t.me/${APP_CONFIG.supportUsername.replace(/^@/, "")})`;
+
     function getDeviceKey() {
-        let devId = localStorage.getItem("mp_device_id");
+        let devId = localStorage.getItem(DEVICE_STORAGE_KEY);
         if (!devId) {
             const raw = [
                 navigator.userAgent,
@@ -893,102 +895,70 @@
                 Math.random().toString(36).substring(2, 10)
             ].join("|");
             devId = "DEV_" + btoa(unescape(encodeURIComponent(raw))).slice(0, 24);
-            localStorage.setItem("mp_device_id", devId);
+            localStorage.setItem(DEVICE_STORAGE_KEY, devId);
         }
         return devId;
     }
 
-    // Shared Storage State
+    function createDefaultUser(id, name) {
+        return {
+            id: String(id),
+            name: name || ("User_" + id),
+            balance: 0,
+            savedUpi: "",
+            lastCheckinDate: "",
+            claimedCodes: [],
+            giftClaimHistory: [],
+            channelJoined: false,
+            referredBy: "",
+            refCount: 0,
+            refEarned: 0,
+            directIncome: 0,
+            subIncome: 0,
+            referredUsers: [],
+            claimedMilestones: [],
+            milestoneUnlockedAt: {},
+            blindBoxesOpened: 0,
+            history: []
+        };
+    }
+
     function loadDB() {
         const def = {
-            deviceLocks: {},
             referRate: 2,
             users: {},
-            codes: {
-                "WELCOME5": { code: "WELCOME5", mode: "fixed", fixed: 5, min: 1, max: 5, limit: 50, used: 0 }
-            },
+            codes: {},
             withdraws: []
         };
-        const db = JSON.parse(localStorage.getItem("mp_lifafa_db") || "null") || def;
-        if (typeof db.referRate !== "number" || db.referRate <= 0) {
-            db.referRate = 2;
-        }
+        const db = JSON.parse(localStorage.getItem(DB_STORAGE_KEY) || "null") || def;
+        if (typeof db.referRate !== "number" || db.referRate <= 0) db.referRate = 2;
+        if (!db.users || typeof db.users !== "object") db.users = {};
+        if (!db.codes || typeof db.codes !== "object") db.codes = {};
+        if (!Array.isArray(db.withdraws)) db.withdraws = [];
+
         if (!db.users[currentUserId]) {
-            db.users[currentUserId] = {
-                id: currentUserId,
-                name: fullTelegramName,
-                balance: 0,
-                savedUpi: "",
-                lastCheckinDate: "",
-                claimedCodes: [],
-                giftClaimHistory: [],
-                channelJoined: false,
-                referredBy: "",
-                refCount: 0,
-                refEarned: 0,
-                referredUsers: [],
-                history: []
-            };
+            db.users[currentUserId] = createDefaultUser(currentUserId, fullTelegramName);
         } else {
-            db.users[currentUserId].name = fullTelegramName;
-            if (typeof db.users[currentUserId].savedUpi !== "string") {
-                db.users[currentUserId].savedUpi = "";
-            }
-            if (!Array.isArray(db.users[currentUserId].giftClaimHistory)) {
-                db.users[currentUserId].giftClaimHistory = [];
-            }
-            if (typeof db.users[currentUserId].referredBy !== "string") {
-                db.users[currentUserId].referredBy = "";
-            }
-            if (typeof db.users[currentUserId].refCount !== "number") {
-                db.users[currentUserId].refCount = 0;
-            }
-            if (typeof db.users[currentUserId].refEarned !== "number") {
-                db.users[currentUserId].refEarned = 0;
-            }
-            if (!Array.isArray(db.users[currentUserId].referredUsers)) {
-                db.users[currentUserId].referredUsers = [];
-            }
-            if (!Array.isArray(db.users[currentUserId].claimedMilestones)) {
-                db.users[currentUserId].claimedMilestones = [];
-            }
+            db.users[currentUserId] = {
+                ...createDefaultUser(currentUserId, fullTelegramName),
+                ...db.users[currentUserId],
+                name: fullTelegramName
+            };
         }
         return db;
     }
 
     let db = loadDB();
     function saveDB() {
-        localStorage.setItem("mp_lifafa_db", JSON.stringify(db));
+        localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db));
     }
 
-    // Duplicate device blocking disabled
-
-    // Today's key (resets automatically at midnight 00:00)
     function getTodayKey() {
         const now = new Date();
         const y = now.getFullYear();
         const m = String(now.getMonth() + 1).padStart(2, "0");
         const d = String(now.getDate()).padStart(2, "0");
         return `${y}-${m}-${d}`;
-    }
-
-    // Store strictly balance-related activity (excludes withdraw entries)
-    function addBalanceHistory(uid, text) {
-        if (!db.users[uid]) return;
-        db.users[uid].history.unshift({ text, time: new Date().toLocaleString() });
-        if (db.users[uid].history.length > 50) db.users[uid].history.pop();
-    }
-
-    function addGiftClaimHistory(uid, codeStr, amt) {
-        if (!db.users[uid]) return;
-        db.users[uid].giftClaimHistory.unshift({
-            code: codeStr,
-            amount: Number(amt).toFixed(2),
-            time: new Date().toLocaleString()
-        });
-        if (db.users[uid].giftClaimHistory.length > 50) {
-            db.users[uid].giftClaimHistory.pop();
-        }
     }
 
     function openSupportChat(e) {
@@ -1000,19 +970,6 @@
         }
     }
 
-    function saveUpiId() {
-        const u = db.users[currentUserId];
-        const upi = document.getElementById("upiIdInput").value.trim();
-        if (!upi || !upi.includes("@")) {
-            notifyUser("Please enter a valid UPI ID to save.");
-            return;
-        }
-        u.savedUpi = upi;
-        saveDB();
-        renderAll();
-        notifyUser(`UPI ID (${upi}) saved successfully.`);
-    }
-
     function useSavedUpi() {
         const u = db.users[currentUserId];
         if (!u.savedUpi) {
@@ -1022,23 +979,14 @@
         document.getElementById("upiIdInput").value = u.savedUpi;
     }
 
-    function clearSavedUpi() {
-        const u = db.users[currentUserId];
-        u.savedUpi = "";
-        renderAll();
-        notifyUser("Saved UPI ID cleared.");
-    }
-
     function renderGiftClaimHistory() {
         const u = db.users[currentUserId];
         const el = document.getElementById("giftClaimHistoryList");
         const list = u.giftClaimHistory || [];
-
         if (!list.length) {
             el.innerHTML = `<p class="sub-note">No gift codes claimed yet.</p>`;
             return;
         }
-
         el.innerHTML = list.map(item => `
             <div class="list-item">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1053,16 +1001,13 @@
     function renderUserWithdrawals() {
         const wdEl = document.getElementById("userWithdrawList");
         const myWithdraws = (db.withdraws || []).filter(w => String(w.userId) === String(currentUserId));
-
         if (!myWithdraws.length) {
             wdEl.innerHTML = `<p class="sub-note">No withdrawal requests submitted yet.</p>`;
             return;
         }
-
         wdEl.innerHTML = myWithdraws.map(w => {
             const isApproved = w.status === "Approved";
             const badgeClass = isApproved ? "wd-approved" : "wd-pending";
-            const statusText = isApproved ? "Approved" : "Pending";
             return `
                 <div class="list-item">
                     <div class="wd-row">
@@ -1070,15 +1015,12 @@
                             <div><b>#${w.id}</b> — ₹${Number(w.amount).toFixed(2)} (Net: ₹${Number(w.netPayable).toFixed(2)}, Fee: ₹${w.fee})</div>
                             <div style="color: var(--muted); font-size: 11px; margin-top: 3px;">UPI: ${w.upi} • ${w.time || ""}</div>
                         </div>
-                        <span class="wd-status-badge ${badgeClass}">${statusText}</span>
+                        <span class="wd-status-badge ${badgeClass}">${w.status}</span>
                     </div>
                 </div>
             `;
         }).join("");
     }
-
-
-    const BOT_USERNAME = "Maxpoint_Lifafa_bot";
 
     function getReferralLink() {
         return `https://t.me/${BOT_USERNAME}?startapp=ref_${encodeURIComponent(currentUserId)}`;
@@ -1094,69 +1036,14 @@
             raw = String(params.get("ref") || params.get("startapp") || params.get("tgWebAppStartParam") || "");
         }
         raw = raw.trim();
-        if (!raw) return "";
-        if (raw.toLowerCase().startsWith("ref_")) {
-            raw = raw.slice(4);
-        }
+        if (raw.toLowerCase().startsWith("ref_")) raw = raw.slice(4);
         return raw.trim();
-    }
-
-    function processIncomingReferral() {
-        const refId = extractIncomingReferrerId();
-        const u = db.users[currentUserId];
-        if (!refId || refId === currentUserId) return;
-        if (u.referredBy) return;
-        if (!u.channelJoined) return;
-
-        u.referredBy = refId;
-        const bonus = Number(db.referRate || 2);
-
-        if (!db.users[refId]) {
-            db.users[refId] = {
-                id: refId,
-                name: "User_" + refId,
-                balance: 0,
-                savedUpi: "",
-                lastCheckinDate: "",
-                claimedCodes: [],
-                giftClaimHistory: [],
-                channelJoined: false,
-                referredBy: "",
-                refCount: 0,
-                refEarned: 0,
-                referredUsers: [],
-                history: []
-            };
-        }
-
-        const inviter = db.users[refId];
-        if (!Array.isArray(inviter.referredUsers)) inviter.referredUsers = [];
-        const alreadyRecorded = inviter.referredUsers.some(item => String(item.id) === String(currentUserId));
-        if (!alreadyRecorded) {
-            inviter.refCount = Number(inviter.refCount || 0) + 1;
-            if (bonus > 0) {
-                inviter.refEarned = Number((Number(inviter.refEarned || 0) + bonus).toFixed(2));
-                inviter.balance = Number((Number(inviter.balance || 0) + bonus).toFixed(2));
-                addBalanceHistory(refId, `Referral Bonus (${fullTelegramName}): +₹${bonus.toFixed(2)}`);
-            }
-            inviter.referredUsers.unshift({
-                id: currentUserId,
-                name: fullTelegramName,
-                bonus: bonus.toFixed(2),
-                time: new Date().toLocaleString()
-            });
-        }
-        saveDB();
     }
 
     function copyReferralLink() {
         const link = getReferralLink();
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(link).then(() => {
-                notifyUser("Referral link copied!");
-            }).catch(() => {
-                notifyUser("Referral link: " + link);
-            });
+            navigator.clipboard.writeText(link).then(() => notifyUser("Referral link copied!")).catch(() => notifyUser("Referral link: " + link));
         } else {
             notifyUser("Referral link: " + link);
         }
@@ -1164,7 +1051,7 @@
 
     function shareReferralLink() {
         const link = getReferralLink();
-        const shareText = encodeURIComponent("Join MaxPoint Lifafa & claim Daily Check-In + Gift Code rewards!");
+        const shareText = encodeURIComponent(`Join ${APP_CONFIG.appName} & claim Daily Check-In + Gift Code rewards!`);
         const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${shareText}`;
         if (tg && tg.openTelegramLink && tg.initData) {
             tg.openTelegramLink(shareUrl);
@@ -1173,9 +1060,7 @@
         }
     }
 
-
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
-
     const REFERRAL_MILESTONES = [
         { id: "m_3", target: 3, reward: 3, label: "3 Referrals" },
         { id: "m_10", target: 10, reward: 10, label: "10 Referrals" },
@@ -1187,23 +1072,10 @@
         { id: "m_200", target: 200, reward: 200, label: "200 Referrals" }
     ];
 
-    const REFERRAL_LEVELS = [
-        { level: 1, minRefs: 0, maxRefs: 10, name: "Bronze" },
-        { level: 2, minRefs: 11, maxRefs: 25, name: "Silver" },
-        { level: 3, minRefs: 26, maxRefs: 50, name: "Gold" },
-        { level: 4, minRefs: 51, maxRefs: 80, name: "Platinum" },
-        { level: 5, minRefs: 81, maxRefs: 115, name: "Diamond" },
-        { level: 6, minRefs: 116, maxRefs: 150, name: "Master" },
-        { level: 7, minRefs: 151, maxRefs: 180, name: "Elite" },
-        { level: 8, minRefs: 181, maxRefs: 200, name: "Legend (Max)" }
-    ];
-
     function syncMilestoneLocks() {
         const u = db.users[currentUserId];
         if (!u) return;
-        if (!u.milestoneUnlockedAt || typeof u.milestoneUnlockedAt !== "object") {
-            u.milestoneUnlockedAt = {};
-        }
+        if (!u.milestoneUnlockedAt || typeof u.milestoneUnlockedAt !== "object") u.milestoneUnlockedAt = {};
         const refs = Number(u.refCount || 0);
         const now = Date.now();
         REFERRAL_MILESTONES.forEach(m => {
@@ -1221,71 +1093,6 @@
         return `${hrs}h ${mins}m ${secs}s`;
     }
 
-    function claimMilestoneReward(milestoneId) {
-        const u = db.users[currentUserId];
-        if (!Array.isArray(u.claimedMilestones)) u.claimedMilestones = [];
-        if (!u.milestoneUnlockedAt || typeof u.milestoneUnlockedAt !== "object") u.milestoneUnlockedAt = {};
-        syncMilestoneLocks();
-
-        const m = REFERRAL_MILESTONES.find(item => item.id === milestoneId);
-        if (!m) return;
-
-        const currentRefs = Number(u.refCount || 0);
-        if (currentRefs < m.target) {
-            notifyUser(`Reach ${m.target} referrals to unlock this milestone.`);
-            return;
-        }
-        if (u.claimedMilestones.includes(m.id)) {
-            notifyUser("Milestone reward already claimed.");
-            return;
-        }
-
-        const unlockedAt = Number(u.milestoneUnlockedAt[m.id] || Date.now());
-        const elapsed = Date.now() - unlockedAt;
-        if (elapsed < TWENTY_FOUR_HOURS_MS) {
-            notifyUser(`24h lock active. Remaining: ${formatRemainingLock(TWENTY_FOUR_HOURS_MS - elapsed)}`);
-            return;
-        }
-
-        u.claimedMilestones.push(m.id);
-        const bonus = Number(m.reward);
-        u.balance = Number((Number(u.balance || 0) + bonus).toFixed(2));
-        addBalanceHistory(currentUserId, `Milestone Reward (${m.label}): +₹${bonus.toFixed(2)}`);
-        renderAll();
-        notifyUser(`Milestone claimed! +₹${bonus.toFixed(2)} added to your balance.`);
-    }
-
-    function distributeSubordinateCommissions(earnerUid, earnedAmount, sourceLabel) {
-        const amt = Number(earnedAmount || 0);
-        if (!amt || amt <= 0) return;
-        const earner = db.users[earnerUid];
-        if (!earner) return;
-
-        // 1st level: Direct referrer -> 5%
-        const directRefId = String(earner.referredBy || "").trim();
-        if (directRefId && db.users[directRefId]) {
-            const directBonus = Number((amt * 0.05).toFixed(2));
-            if (directBonus > 0) {
-                db.users[directRefId].balance = Number((Number(db.users[directRefId].balance || 0) + directBonus).toFixed(2));
-                db.users[directRefId].refEarned = Number((Number(db.users[directRefId].refEarned || 0) + directBonus).toFixed(2));
-                db.users[directRefId].directIncome = Number((Number(db.users[directRefId].directIncome || 0) + directBonus).toFixed(2));
-                addBalanceHistory(directRefId, `5% Direct Commission (${earner.name || earnerUid} - ${sourceLabel}): +₹${directBonus.toFixed(2)}`);
-            }
-
-            // 2nd level: Subordinate's referrer -> 2%
-            const level2RefId = String(db.users[directRefId].referredBy || "").trim();
-            if (level2RefId && db.users[level2RefId] && level2RefId !== directRefId) {
-                const subBonus = Number((amt * 0.02).toFixed(2));
-                if (subBonus > 0) {
-                    db.users[level2RefId].balance = Number((Number(db.users[level2RefId].balance || 0) + subBonus).toFixed(2));
-                    db.users[level2RefId].refEarned = Number((Number(db.users[level2RefId].refEarned || 0) + subBonus).toFixed(2));
-                    db.users[level2RefId].subIncome = Number((Number(db.users[level2RefId].subIncome || 0) + subBonus).toFixed(2));
-                    addBalanceHistory(level2RefId, `2% Subordinate Commission (${earner.name || earnerUid} - ${sourceLabel}): +₹${subBonus.toFixed(2)}`);
-                }
-            }
-        }
-    }
-
     function getBlindBoxStats(u) {
         const refs = Number(u.refCount || 0);
         const level8Done = refs >= 200;
@@ -1296,39 +1103,15 @@
         return { refs, level8Done, totalBoxesEarned, openedBoxes, availableBoxes, nextBoxAt };
     }
 
-    function openBlindBox() {
-        const u = db.users[currentUserId];
-        if (!Array.isArray(u.claimedMilestones)) u.claimedMilestones = [];
-        const stats = getBlindBoxStats(u);
-        if (!stats.level8Done) {
-            notifyUser("Complete all 8 levels (200 referrals) first to unlock Blind Boxes.");
-            return;
-        }
-        if (stats.availableBoxes <= 0) {
-            notifyUser(`No Blind Box available yet. Next Blind Box unlocks at ${stats.nextBoxAt} referrals.`);
-            return;
-        }
-
-        const boxReward = Math.floor(Math.random() * (150 - 90 + 1)) + 90;
-        u.blindBoxesOpened = Number(u.blindBoxesOpened || 0) + 1;
-        u.balance = Number((Number(u.balance || 0) + boxReward).toFixed(2));
-        addBalanceHistory(currentUserId, `Blind Box Reward (#${u.blindBoxesOpened}): +₹${boxReward.toFixed(2)}`);
-        renderAll();
-        notifyUser(`🎁 Blind Box Opened! You won +₹${boxReward.toFixed(2)}!`);
-    }
-
     function renderMilestonesUI() {
         const u = db.users[currentUserId];
         syncMilestoneLocks();
-
         const claimed = Array.isArray(u.claimedMilestones) ? u.claimedMilestones : [];
         const currentRefs = Number(u.refCount || 0);
         const listEl = document.getElementById("milestoneList");
         const badgeEl = document.getElementById("milestoneSummaryBadge");
 
-        if (badgeEl) {
-            badgeEl.innerText = `${claimed.length} / ${REFERRAL_MILESTONES.length} Claimed`;
-        }
+        if (badgeEl) badgeEl.innerText = `${claimed.length} / ${REFERRAL_MILESTONES.length} Claimed`;
         if (listEl) {
             const now = Date.now();
             listEl.innerHTML = REFERRAL_MILESTONES.map(m => {
@@ -1376,114 +1159,88 @@
             }).join("");
         }
 
-        // Render Compact Direct & Subordinate Users + Income
         const directList = Array.isArray(u.referredUsers) ? u.referredUsers : [];
         const directCount = directList.length || Number(u.refCount || 0);
         let subCount = 0;
         Object.values(db.users || {}).forEach(other => {
             if (!other || !other.referredBy) return;
             const isDirect = directList.some(d => String(d.id) === String(other.id));
-            if (isDirect && Array.isArray(other.referredUsers)) {
-                subCount += other.referredUsers.length;
-            }
+            if (isDirect && Array.isArray(other.referredUsers)) subCount += other.referredUsers.length;
         });
-        const dCountEl = document.getElementById("directUsersCount");
-        const dIncEl = document.getElementById("directIncomeVal");
-        const sCountEl = document.getElementById("subUsersCount");
-        const sIncEl = document.getElementById("subIncomeVal");
 
-        if (dCountEl) dCountEl.innerText = String(directCount);
-        if (dIncEl) dIncEl.innerText = Number(u.directIncome || 0).toFixed(2);
-        if (sCountEl) sCountEl.innerText = String(subCount);
-        if (sIncEl) sIncEl.innerText = Number(u.subIncome || 0).toFixed(2);
+        document.getElementById("directUsersCount").innerText = String(directCount);
+        document.getElementById("directIncomeVal").innerText = Number(u.directIncome || 0).toFixed(2);
+        document.getElementById("subUsersCount").innerText = String(subCount);
+        document.getElementById("subIncomeVal").innerText = Number(u.subIncome || 0).toFixed(2);
 
-        // Render Blind Box UI
         const bb = getBlindBoxStats(u);
+        document.getElementById("blindBoxAvailCount").innerText = String(bb.availableBoxes);
+        document.getElementById("blindBoxOpenedCount").innerText = String(bb.openedBoxes);
+
         const bbBadge = document.getElementById("blindBoxStatusBadge");
         const bbDesc = document.getElementById("blindBoxDesc");
-        const bbAvail = document.getElementById("blindBoxAvailCount");
-        const bbOpened = document.getElementById("blindBoxOpenedCount");
         const bbBtn = document.getElementById("openBlindBoxBtn");
 
-        if (bbAvail) bbAvail.innerText = String(bb.availableBoxes);
-        if (bbOpened) bbOpened.innerText = String(bb.openedBoxes);
-
         if (!bb.level8Done) {
-            if (bbBadge) bbBadge.innerText = "Locked (Need 200 Refs)";
-            if (bbDesc) bbDesc.innerText = `Complete all 8 levels (200 referrals) first. Current: ${bb.refs} / 200.`;
-            if (bbBtn) {
-                bbBtn.disabled = true;
-                bbBtn.innerText = `Blind Box Locked (${bb.refs}/200 Refs)`;
-            }
+            bbBadge.innerText = "Locked (Need 200 Refs)";
+            bbDesc.innerText = `Complete all 8 levels (200 referrals) first. Current: ${bb.refs} / 200.`;
+            bbBtn.disabled = true;
+            bbBtn.innerText = `Blind Box Locked (${bb.refs}/200 Refs)`;
         } else {
-            if (bbBadge) bbBadge.innerText = `Unlocked • Next @ ${bb.nextBoxAt}`;
-            if (bbDesc) bbDesc.innerText = `8 Levels complete! 1 Blind Box unlocks every +50 referrals (next at ${bb.nextBoxAt}). Reward: ₹90–₹150.`;
-            if (bbBtn) {
-                bbBtn.disabled = bb.availableBoxes <= 0;
-                bbBtn.innerText = bb.availableBoxes > 0
-                    ? `Open Blind Box (${bb.availableBoxes} Available)`
-                    : `No Box Ready (Next @ ${bb.nextBoxAt} Refs)`;
-            }
+            bbBadge.innerText = `Unlocked • Next @ ${bb.nextBoxAt}`;
+            bbDesc.innerText = `8 Levels complete! 1 Blind Box unlocks every +50 referrals (next at ${bb.nextBoxAt}). Reward: ₹90–₹150.`;
+            bbBtn.disabled = bb.availableBoxes <= 0;
+            bbBtn.innerText = bb.availableBoxes > 0
+                ? `Open Blind Box (${bb.availableBoxes} Available)`
+                : `No Box Ready (Next @ ${bb.nextBoxAt} Refs)`;
         }
     }
 
     function renderReferralUI() {
         const u = db.users[currentUserId];
         const rate = Number(db.referRate || 2).toFixed(2);
-        const linkEl = document.getElementById("myRefLinkText");
-        const countEl = document.getElementById("refCountVal");
-        const earnedEl = document.getElementById("refEarnedVal");
-        const badgeEl = document.getElementById("refRateBadge");
+        document.getElementById("myRefLinkText").innerText = getReferralLink();
+        document.getElementById("refCountVal").innerText = String(Number(u.refCount || 0));
+        document.getElementById("refEarnedVal").innerText = Number(u.refEarned || 0).toFixed(2);
+        document.getElementById("refRateBadge").innerText = `₹${rate} / Invite`;
+
         const byNoteEl = document.getElementById("referredByNote");
-        const listEl = document.getElementById("referredUsersList");
-
-        if (linkEl) linkEl.innerText = getReferralLink();
-        if (countEl) countEl.innerText = String(Number(u.refCount || 0));
-        if (earnedEl) earnedEl.innerText = Number(u.refEarned || 0).toFixed(2);
-        if (badgeEl) badgeEl.innerText = `₹${rate} / Invite`;
-
-        if (byNoteEl) {
-            if (u.referredBy) {
-                byNoteEl.style.display = "block";
-                byNoteEl.innerText = `Referred by User ID: ${u.referredBy}`;
-            } else {
-                byNoteEl.style.display = "none";
-            }
+        if (u.referredBy) {
+            byNoteEl.style.display = "block";
+            byNoteEl.innerText = `Referred by User ID: ${u.referredBy}`;
+        } else {
+            byNoteEl.style.display = "none";
         }
 
-        if (listEl) {
-            const list = u.referredUsers || [];
-            if (!list.length) {
-                listEl.innerHTML = `<p class="sub-note">No referrals yet. Share your link to start earning!</p>`;
-            } else {
-                listEl.innerHTML = list.map(item => `
-                    <div class="list-item">
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span><b>${item.name}</b> (ID: ${item.id})</span>
-                            <span style="color:var(--success); font-weight:700;">+₹${item.bonus}</span>
-                        </div>
-                        <div style="color: var(--muted); font-size: 11px; margin-top: 3px;">${item.time || ""}</div>
+        const listEl = document.getElementById("referredUsersList");
+        const list = u.referredUsers || [];
+        if (!list.length) {
+            listEl.innerHTML = `<p class="sub-note">No referrals yet. Share your link to start earning!</p>`;
+        } else {
+            listEl.innerHTML = list.map(item => `
+                <div class="list-item">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span><b>${item.name}</b> (ID: ${item.id})</span>
+                        <span style="color:var(--success); font-weight:700;">+₹${item.bonus}</span>
                     </div>
-                `).join("");
-            }
+                    <div style="color: var(--muted); font-size: 11px; margin-top: 3px;">${item.time || ""}</div>
+                </div>
+            `).join("");
         }
     }
 
     function renderAll() {
         const u = db.users[currentUserId];
-        const formattedBal = Number(u.balance).toFixed(2);
+        const formattedBal = Number(u.balance || 0).toFixed(2);
 
-        // Balance values across sections
         document.getElementById("balanceVal").innerText = formattedBal;
         document.getElementById("wdBalanceVal").innerText = formattedBal;
         document.getElementById("pBalanceVal").innerText = formattedBal;
 
-        // Profile tab values
         document.getElementById("pName").innerText = u.name;
         document.getElementById("pId").innerText = `Telegram ID: ${u.id}`;
-        document.getElementById("pAvatar").innerText = u.name.charAt(0).toUpperCase() || "U";
+        document.getElementById("pAvatar").innerText = (u.name || "U").charAt(0).toUpperCase();
 
-        // Saved UPI display & auto-fill if empty
         const savedUpiTextEl = document.getElementById("savedUpiText");
         const upiInputEl = document.getElementById("upiIdInput");
         if (u.savedUpi) {
@@ -1495,11 +1252,8 @@
             savedUpiTextEl.style.color = "var(--muted)";
         }
 
-        if (isAdmin) {
-            document.getElementById("adminNavBtn").style.display = "block";
-        }
+        document.getElementById("adminNavBtn").style.display = window.isAdmin ? "block" : "none";
 
-        // Daily check-in state (resets at 00:00)
         const today = getTodayKey();
         const checkinBtn = document.getElementById("checkinBtn");
         if (u.lastCheckinDate === today) {
@@ -1512,20 +1266,18 @@
             document.getElementById("checkinTimer").innerText = "Automatically refreshes at 00:00 (Midnight).";
         }
 
-        // Channel status badge
         const chBadge = document.getElementById("channelStatus");
         if (u.channelJoined) {
             chBadge.className = "status-pill ok";
-            chBadge.innerText = "@ABMloots Verified";
+            chBadge.innerText = `@${CHANNEL_USERNAME} Verified`;
         } else {
             chBadge.className = "status-pill warn";
-            chBadge.innerText = "@ABMloots Not Verified";
+            chBadge.innerText = `@${CHANNEL_USERNAME} Not Verified`;
         }
 
         renderGiftClaimHistory();
 
-        // History: strictly balance activity excluding withdrawal entries
-        const balanceKeywords = ["balance", "check-in", "gift code", "refund", "₹", "+", "-"];
+        const balanceKeywords = ["balance", "check-in", "gift code", "refund", "milestone", "blind box", "commission", "₹", "+", "-"];
         const balanceActivities = (u.history || []).filter(h => {
             const lower = (h.text || "").toLowerCase();
             if (lower.includes("withdraw")) return false;
@@ -1545,250 +1297,21 @@
         }
 
         renderUserWithdrawals();
-
         renderReferralUI();
         renderMilestonesUI();
-        if (isAdmin) renderAdmin();
+        if (window.isAdmin) renderAdmin();
         saveDB();
     }
 
-    function doDailyCheckin() {
-        const u = db.users[currentUserId];
-        const today = getTodayKey();
-        if (u.lastCheckinDate === today) {
-            notifyUser("Today's check-in is already completed. It refreshes at 00:00.");
-            return;
-        }
-        const reward = Math.floor(Math.random() * 5) + 1;
-        u.balance = Number(u.balance) + reward;
-        u.lastCheckinDate = today;
-        addBalanceHistory(currentUserId, `Daily Check-In Balance: +₹${reward}`);
-        distributeSubordinateCommissions(currentUserId, reward, "Daily Check-In");
-        renderAll();
-        notifyUser(`You earned ₹${reward} from Daily Check-In!`);
-    }
-
-    function verifyChannelAndOpen() {
-        if (tg && tg.openTelegramLink && tg.initData) {
-            tg.openTelegramLink(CHANNEL_URL);
-        } else {
-            window.open(CHANNEL_URL, "_blank");
-        }
-        const u = db.users[currentUserId];
-        u.channelJoined = true;
-        processIncomingReferral();
-        renderAll();
-    }
-
-    function claimGiftCode() {
-        const u = db.users[currentUserId];
-        if (!u.channelJoined) {
-            notifyUser("Please join @ABMloots first to claim gift codes.");
-            return;
-        }
-
-        const codeStr = document.getElementById("giftCodeInput").value.trim().toUpperCase();
-        if (!codeStr) {
-            notifyUser("Please enter a gift code.");
-            return;
-        }
-
-        const gift = db.codes[codeStr];
-        if (!gift) {
-            notifyUser("Invalid gift code.");
-            return;
-        }
-        if (gift.used >= gift.limit) {
-            notifyUser("This gift code has reached its claim limit.");
-            return;
-        }
-        if (u.claimedCodes.includes(codeStr)) {
-            notifyUser("You have already claimed this gift code.");
-            return;
-        }
-
-        let amt = 0;
-        if (gift.mode === "fixed") {
-            amt = Number(gift.fixed);
-        } else {
-            const minV = Number(gift.min);
-            const maxV = Number(gift.max);
-            amt = Number((Math.random() * (maxV - minV) + minV).toFixed(2));
-        }
-
-        u.balance = Number(u.balance) + amt;
-        u.claimedCodes.push(codeStr);
-        gift.used += 1;
-        document.getElementById("giftCodeInput").value = "";
-        addGiftClaimHistory(currentUserId, codeStr, amt);
-        addBalanceHistory(currentUserId, `Gift Code (${codeStr}) Balance: +₹${amt.toFixed(2)}`);
-        distributeSubordinateCommissions(currentUserId, amt, `Gift ${codeStr}`);
-        renderAll();
-        notifyUser(`Gift code claimed! +₹${amt.toFixed(2)} added to your balance.`);
-    }
-
-    function requestWithdraw() {
-        const u = db.users[currentUserId];
-        const upi = document.getElementById("upiIdInput").value.trim();
-        const amt = Number(document.getElementById("withdrawAmtInput").value);
-        const fee = 1;
-
-        if (!upi || !upi.includes("@")) {
-            notifyUser("Please enter a valid UPI ID.");
-            return;
-        }
-        if (isNaN(amt) || amt < 22) {
-            notifyUser("Minimum withdrawal amount is ₹22.");
-            return;
-        }
-        if (amt > Number(u.balance)) {
-            notifyUser("Insufficient balance for this withdrawal.");
-            return;
-        }
-
-        const netPayable = Number((amt - fee).toFixed(2));
-        u.balance = Number((Number(u.balance) - amt).toFixed(2));
-
-        const reqObj = {
-            id: "WD" + Date.now().toString().slice(-6),
-            userId: currentUserId,
-            userName: u.name,
-            upi: upi,
-            amount: amt,
-            fee: fee,
-            netPayable: netPayable,
-            status: "Pending",
-            time: new Date().toLocaleString()
-        };
-        db.withdraws.unshift(reqObj);
-
-        document.getElementById("withdrawAmtInput").value = "";
-        renderAll();
-
-        if (tg && tg.sendData && tg.initData) {
-            tg.sendData(JSON.stringify({
-                type: "withdraw_request",
-                userId: currentUserId,
-                userName: u.name,
-                upi: upi,
-                amount: amt,
-                fee: fee,
-                netPayable: netPayable,
-                newBalance: u.balance
-            }));
-        } else {
-            notifyUser(`Withdraw Request Submitted (Pending)! Payable: ₹${netPayable} to ${upi}`);
-        }
-    }
-
-    // Admin Functions
     function toggleRewardInputs() {
         const mode = document.getElementById("newCodeMode").value;
         document.getElementById("fixedRewardBox").style.display = mode === "fixed" ? "block" : "none";
         document.getElementById("randomRewardBox").style.display = mode === "random" ? "flex" : "none";
     }
 
-    function searchUser() {
-        const uid = document.getElementById("searchUserIdInput").value.trim();
-        const box = document.getElementById("searchResultBox");
-        box.style.display = "block";
-        const found = db.users[uid];
-        if (!found) {
-            box.innerHTML = `No record found for User ID <b>${uid}</b>.`;
-            return;
-        }
-        box.innerHTML = `
-            <div><b>ID:</b> ${found.id}</div>
-            <div><b>Name:</b> ${found.name}</div>
-            <div><b>Balance:</b> ₹${Number(found.balance).toFixed(2)}</div>
-        `;
-    }
-
-    function adjustUserBalance() {
-        const uid = document.getElementById("adjUserId").value.trim();
-        const type = document.getElementById("adjType").value;
-        const amt = Number(document.getElementById("adjAmount").value);
-
-        if (!uid || isNaN(amt) || amt <= 0) {
-            notifyUser("Please enter a valid User ID and amount.");
-            return;
-        }
-        if (!db.users[uid]) {
-            db.users[uid] = {
-                id: uid,
-                name: "User_" + uid,
-                balance: 0,
-                savedUpi: "",
-                lastCheckinDate: "",
-                claimedCodes: [],
-                giftClaimHistory: [],
-                channelJoined: false,
-                history: []
-            };
-        }
-
-        if (type === "add") {
-            db.users[uid].balance = Number(db.users[uid].balance) + amt;
-            addBalanceHistory(uid, `Admin Balance Add: +₹${amt.toFixed(2)}`);
-        } else {
-            db.users[uid].balance = Math.max(0, Number(db.users[uid].balance) - amt);
-            addBalanceHistory(uid, `Admin Balance Deduct: -₹${amt.toFixed(2)}`);
-        }
-
-        document.getElementById("adjAmount").value = "";
-        renderAll();
-        notifyUser("User balance updated.");
-    }
-
-    function createGiftCode() {
-        const codeName = document.getElementById("newCodeName").value.trim().toUpperCase();
-        const mode = document.getElementById("newCodeMode").value;
-        const limit = parseInt(document.getElementById("codeLimit").value, 10);
-
-        if (!codeName || isNaN(limit) || limit < 1) {
-            notifyUser("Please enter a code name and a valid claim limit.");
-            return;
-        }
-
-        let entry = { code: codeName, mode, fixed: 0, min: 0, max: 0, limit, used: 0 };
-        if (mode === "fixed") {
-            const fixed = Number(document.getElementById("fixedAmt").value);
-            if (isNaN(fixed) || fixed <= 0) {
-                notifyUser("Please enter a valid fixed reward amount.");
-                return;
-            }
-            entry.fixed = fixed;
-        } else {
-            const min = Number(document.getElementById("minRandAmt").value);
-            const max = Number(document.getElementById("maxRandAmt").value);
-            if (isNaN(min) || isNaN(max) || min <= 0 || max < min) {
-                notifyUser("Please enter valid Min and Max random reward amounts.");
-                return;
-            }
-            entry.min = min;
-            entry.max = max;
-        }
-
-        db.codes[codeName] = entry;
-        document.getElementById("newCodeName").value = "";
-        renderAll();
-        notifyUser(`Gift code ${codeName} created.`);
-    }
-
-    function updateWithdrawStatus(reqId, status) {
-        const item = db.withdraws.find(w => w.id === reqId);
-        if (!item) return;
-        item.status = status;
-        if (status === "Rejected" && db.users[item.userId]) {
-            db.users[item.userId].balance = Number(db.users[item.userId].balance) + Number(item.amount);
-            addBalanceHistory(item.userId, `Withdraw #${reqId} Rejected Balance Refund: +₹${Number(item.amount).toFixed(2)}`);
-        }
-        renderAll();
-    }
-
     function renderAdmin() {
         const codeList = document.getElementById("adminCodeList");
-        const keys = Object.keys(db.codes);
+        const keys = Object.keys(db.codes || {});
         codeList.innerHTML = keys.length ? keys.map(k => {
             const c = db.codes[k];
             const rewardTxt = c.mode === "fixed" ? `Fixed ₹${c.fixed}` : `Random ₹${c.min}–₹${c.max}`;
@@ -1796,7 +1319,7 @@
         }).join("") : `<p class="sub-note">No gift codes available.</p>`;
 
         const wdList = document.getElementById("adminWithdrawList");
-        wdList.innerHTML = db.withdraws.length ? db.withdraws.map(w => `
+        wdList.innerHTML = (db.withdraws || []).length ? db.withdraws.map(w => `
             <div class="list-item">
                 <div><b>#${w.id}</b> | User: <b>${w.userId}</b> | UPI: <b>${w.upi}</b></div>
                 <div>Amt: ₹${w.amount} | Fee: ₹${w.fee} | Payable: <b>₹${w.netPayable}</b> | Status: <b>${w.status}</b></div>
@@ -1811,294 +1334,254 @@
     }
 
     function switchTab(tabName, el) {
-        if (tabName === "admin" && !isAdmin) return;
+        if (tabName === "admin" && !window.isAdmin) return;
         document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
         document.querySelectorAll(".nav-btn").forEach(n => n.classList.remove("active"));
         document.getElementById("tab-" + tabName).classList.add("active");
         el.classList.add("active");
     }
 
+    async function apiPost(path, payload = {}) {
+        const res = await fetch(API_BASE + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                initData: (tg && tg.initData) ? tg.initData : "",
+                fallbackUser: {
+                    id: currentUserId,
+                    first_name: tgUser.first_name || "Guest",
+                    last_name: tgUser.last_name || ""
+                },
+                deviceId: getDeviceKey(),
+                referrerId: extractIncomingReferrerId(),
+                startParam: extractIncomingReferrerId(),
+                ...payload
+            })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+            throw new Error(data.error || "Request failed");
+        }
+        return data;
+    }
+
+    function applyServerState(data) {
+        if (typeof data.isAdmin === "boolean") {
+            window.isAdmin = data.isAdmin;
+            document.getElementById("adminNavBtn").style.display = data.isAdmin ? "block" : "none";
+        }
+        if (data.deviceBlocked) {
+            document.getElementById("mainApp").style.display = "none";
+            document.getElementById("bottomNav").style.display = "none";
+            document.getElementById("deviceBlockScreen").style.display = "block";
+            document.getElementById("blockReason").innerText = data.blockReason || "Duplicate device detected.";
+            return;
+        }
+        if (typeof data.referRate === "number" && data.referRate > 0) {
+            db.referRate = data.referRate;
+        }
+        if (data.users && typeof data.users === "object") {
+            Object.entries(data.users).forEach(([uid, uObj]) => {
+                if (!uObj) return;
+                db.users[uid] = {
+                    ...createDefaultUser(uid, uObj.name),
+                    ...uObj,
+                    id: String(uObj.id || uid),
+                    balance: Number.isFinite(Number(uObj.balance)) ? Number(uObj.balance) : 0
+                };
+            });
+        }
+        if (data.user) {
+            db.users[currentUserId] = {
+                ...createDefaultUser(currentUserId, fullTelegramName),
+                ...data.user,
+                id: String(data.user.id || currentUserId),
+                balance: Number.isFinite(Number(data.user.balance)) ? Number(data.user.balance) : 0
+            };
+        }
+        if (Array.isArray(data.withdraws)) db.withdraws = data.withdraws;
+        if (data.adminCodes && typeof data.adminCodes === "object") db.codes = data.adminCodes;
+        renderAll();
+    }
+
+    window.doDailyCheckin = async function() {
+        try {
+            const data = await apiPost("/api/checkin", { todayKey: getTodayKey() });
+            applyServerState(data);
+            notifyUser(`You earned ₹${data.reward} from Daily Check-In!`);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.verifyChannelAndOpen = async function() {
+        if (tg && tg.openTelegramLink && tg.initData) {
+            tg.openTelegramLink(CHANNEL_URL);
+        } else {
+            window.open(CHANNEL_URL, "_blank");
+        }
+        try {
+            const data = await apiPost("/api/channel/verify", { markClicked: true });
+            applyServerState(data);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.claimGiftCode = async function() {
+        const codeStr = document.getElementById("giftCodeInput").value.trim().toUpperCase();
+        if (!codeStr) {
+            notifyUser("Please enter a gift code.");
+            return;
+        }
+        try {
+            const data = await apiPost("/api/gift/claim", { code: codeStr });
+            document.getElementById("giftCodeInput").value = "";
+            applyServerState(data);
+            notifyUser(`Gift code claimed! +₹${Number(data.amount).toFixed(2)} added to your balance.`);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.saveUpiId = async function() {
+        const upi = document.getElementById("upiIdInput").value.trim();
+        if (!upi || !upi.includes("@")) {
+            notifyUser("Please enter a valid UPI ID to save.");
+            return;
+        }
+        try {
+            const data = await apiPost("/api/upi", { action: "save", upi });
+            applyServerState(data);
+            notifyUser(`UPI ID (${upi}) saved successfully.`);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.clearSavedUpi = async function() {
+        try {
+            const data = await apiPost("/api/upi", { action: "clear" });
+            applyServerState(data);
+            notifyUser("Saved UPI ID cleared.");
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.requestWithdraw = async function() {
+        const upi = document.getElementById("upiIdInput").value.trim();
+        const amt = Number(document.getElementById("withdrawAmtInput").value);
+        if (!upi || !upi.includes("@")) {
+            notifyUser("Please enter a valid UPI ID.");
+            return;
+        }
+        if (isNaN(amt) || amt < 22) {
+            notifyUser("Minimum withdrawal amount is ₹22.");
+            return;
+        }
+        try {
+            const data = await apiPost("/api/withdraw/request", { upi, amount: amt });
+            document.getElementById("withdrawAmtInput").value = "";
+            applyServerState(data);
+            const reqInfo = data.request || {};
+            const netVal = Number(reqInfo.netPayable !== undefined ? reqInfo.netPayable : (amt - 1)).toFixed(2);
+            notifyUser(`Withdraw Request Submitted (Pending)! Payable: ₹${netVal} to ${upi}`);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.claimMilestoneReward = async function(milestoneId) {
+        try {
+            const data = await apiPost("/api/milestone/claim", { milestoneId });
+            applyServerState(data);
+            notifyUser(`Milestone claimed! +₹${Number(data.reward || 0).toFixed(2)} added to your balance.`);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.openBlindBox = async function() {
+        try {
+            const data = await apiPost("/api/blindbox/open", {});
+            applyServerState(data);
+            notifyUser(`🎁 Blind Box Opened! You won +₹${Number(data.reward || 0).toFixed(2)}!`);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.searchUser = async function() {
+        const targetUserId = document.getElementById("searchUserIdInput").value.trim();
+        const box = document.getElementById("searchResultBox");
+        box.style.display = "block";
+        try {
+            const data = await apiPost("/api/admin/search", { targetUserId });
+            if (!data.foundUser) {
+                box.innerHTML = `No record found for User ID <b>${targetUserId}</b>.`;
+                return;
+            }
+            box.innerHTML = `
+                <div><b>ID:</b> ${data.foundUser.id}</div>
+                <div><b>Name:</b> ${data.foundUser.name}</div>
+                <div><b>Balance:</b> ₹${Number(data.foundUser.balance).toFixed(2)}</div>
+            `;
+        } catch (e) {
+            box.innerHTML = e.message;
+        }
+    };
+
+    window.adjustUserBalance = async function() {
+        const targetUserId = document.getElementById("adjUserId").value.trim();
+        const adjType = document.getElementById("adjType").value;
+        const amount = Number(document.getElementById("adjAmount").value);
+        try {
+            const data = await apiPost("/api/admin/balance", { targetUserId, adjType, amount });
+            document.getElementById("adjAmount").value = "";
+            applyServerState(data);
+            notifyUser("User balance updated.");
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.createGiftCode = async function() {
+        const code = document.getElementById("newCodeName").value.trim().toUpperCase();
+        const mode = document.getElementById("newCodeMode").value;
+        const limit = parseInt(document.getElementById("codeLimit").value, 10);
+        const fixed = Number(document.getElementById("fixedAmt").value);
+        const min = Number(document.getElementById("minRandAmt").value);
+        const max = Number(document.getElementById("maxRandAmt").value);
+        try {
+            const data = await apiPost("/api/admin/code/create", { code, mode, limit, fixed, min, max });
+            document.getElementById("newCodeName").value = "";
+            applyServerState(data);
+            notifyUser(`Gift code ${code} created.`);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
+    window.updateWithdrawStatus = async function(reqId, status) {
+        try {
+            const data = await apiPost("/api/admin/withdraw/status", { reqId, status });
+            applyServerState(data);
+        } catch (e) {
+            notifyUser(e.message);
+        }
+    };
+
     renderAll();
+    apiPost("/api/state", {}).then(applyServerState).catch((err) => {
+        console.warn("Initial state sync:", err.message);
+    });
+
     setInterval(() => {
         if (document.getElementById("tab-refer") && document.getElementById("tab-refer").classList.contains("active")) {
             renderMilestonesUI();
         }
     }, 1000);
 </script>
-<script>
-(function() {
-  const API_BASE = "https://sparkling-wave-0ef6maxpoint.abhishekminde6308.workers.dev";
-  if (!API_BASE) return;
-
-  async function apiPost(path, payload) {
-    const res = await fetch(API_BASE + path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        initData: (tg && tg.initData) ? tg.initData : "",
-        fallbackUser: {
-          id: currentUserId,
-          first_name: tgUser.first_name || "Telegram User",
-          last_name: tgUser.last_name || ""
-        },
-        deviceId: getDeviceKey(),
-        referrerId: extractIncomingReferrerId(),
-        startParam: extractIncomingReferrerId(),
-        ...payload
-      })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) {
-      throw new Error(data.error || "Request failed");
-    }
-    return data;
-  }
-
-  function applyServerState(data) {
-    if (typeof data.isAdmin === "boolean") {
-      window.isAdmin = data.isAdmin;
-      document.getElementById("adminNavBtn").style.display = data.isAdmin ? "block" : "none";
-    }
-    if (false && data.deviceBlocked) {
-      document.getElementById("mainApp").style.display = "none";
-      document.getElementById("bottomNav").style.display = "none";
-      document.getElementById("deviceBlockScreen").style.display = "block";
-      document.getElementById("blockReason").innerText = data.blockReason || "Duplicate device detected.";
-      return;
-    }
-    if (data.users && typeof data.users === "object") {
-      Object.entries(data.users).forEach(([uid, uObj]) => {
-        if (!uObj) return;
-        const prevOther = db.users[uid] || {};
-        db.users[uid] = {
-          ...prevOther,
-          ...uObj,
-          id: String(uObj.id || uid),
-          balance: Number.isFinite(Number(uObj.balance)) ? Number(uObj.balance) : Number(prevOther.balance || 0),
-          refCount: Math.max(Number(prevOther.refCount || 0), Number(uObj.refCount || 0)),
-          refEarned: Math.max(Number(prevOther.refEarned || 0), Number(uObj.refEarned || 0)),
-          directIncome: Math.max(Number(prevOther.directIncome || 0), Number(uObj.directIncome || 0)),
-          subIncome: Math.max(Number(prevOther.subIncome || 0), Number(uObj.subIncome || 0)),
-          referredUsers: Array.isArray(uObj.referredUsers) && uObj.referredUsers.length
-            ? uObj.referredUsers
-            : (Array.isArray(prevOther.referredUsers) ? prevOther.referredUsers : []),
-          claimedMilestones: Array.isArray(uObj.claimedMilestones) && uObj.claimedMilestones.length
-            ? uObj.claimedMilestones
-            : (Array.isArray(prevOther.claimedMilestones) ? prevOther.claimedMilestones : []),
-          blindBoxesOpened: Math.max(Number(prevOther.blindBoxesOpened || 0), Number(uObj.blindBoxesOpened || 0))
-        };
-      });
-    }
-    if (data.user) {
-      const prevU = db.users[currentUserId] || {};
-      const incomingBal = Number(data.user.balance);
-      const safeBal = Number.isFinite(incomingBal) ? incomingBal : Number(prevU.balance || 0);
-      db.users[currentUserId] = {
-        ...prevU,
-        ...data.user,
-        balance: safeBal,
-        id: String(data.user.id || currentUserId),
-        referredBy: data.user.referredBy || prevU.referredBy || "",
-        refCount: Math.max(Number(prevU.refCount || 0), Number(data.user.refCount || 0)),
-        refEarned: Math.max(Number(prevU.refEarned || 0), Number(data.user.refEarned || 0)),
-        directIncome: Math.max(Number(prevU.directIncome || 0), Number(data.user.directIncome || 0)),
-        subIncome: Math.max(Number(prevU.subIncome || 0), Number(data.user.subIncome || 0)),
-        referredUsers: Array.isArray(data.user.referredUsers) && data.user.referredUsers.length
-          ? data.user.referredUsers
-          : (Array.isArray(prevU.referredUsers) ? prevU.referredUsers : []),
-        claimedMilestones: Array.isArray(data.user.claimedMilestones) && data.user.claimedMilestones.length
-          ? data.user.claimedMilestones
-          : (Array.isArray(prevU.claimedMilestones) ? prevU.claimedMilestones : []),
-        blindBoxesOpened: Math.max(Number(prevU.blindBoxesOpened || 0), Number(data.user.blindBoxesOpened || 0))
-      };
-    }
-    if (Array.isArray(data.withdraws)) {
-      db.withdraws = data.withdraws;
-    }
-    if (data.adminCodes && typeof data.adminCodes === "object") {
-      db.codes = data.adminCodes;
-    }
-    renderAll();
-  }
-
-  window.doDailyCheckin = async function() {
-    try {
-      const data = await apiPost("/api/checkin", { todayKey: getTodayKey() });
-      applyServerState(data);
-      notifyUser(`You earned ₹${data.reward} from Daily Check-In!`);
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.verifyChannelAndOpen = async function() {
-    if (tg && tg.openTelegramLink && tg.initData) {
-      tg.openTelegramLink(CHANNEL_URL);
-    } else {
-      window.open(CHANNEL_URL, "_blank");
-    }
-    try {
-      const data = await apiPost("/api/channel/verify", { markClicked: true });
-      applyServerState(data);
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.claimGiftCode = async function() {
-    const codeStr = document.getElementById("giftCodeInput").value.trim().toUpperCase();
-    if (!codeStr) {
-      notifyUser("Please enter a gift code.");
-      return;
-    }
-    try {
-      const data = await apiPost("/api/gift/claim", { code: codeStr });
-      document.getElementById("giftCodeInput").value = "";
-      applyServerState(data);
-      notifyUser(`Gift code claimed! +₹${Number(data.amount).toFixed(2)} added to your balance.`);
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.saveUpiId = async function() {
-    const upi = document.getElementById("upiIdInput").value.trim();
-    if (!upi || !upi.includes("@")) {
-      notifyUser("Please enter a valid UPI ID to save.");
-      return;
-    }
-    try {
-      const data = await apiPost("/api/upi", { action: "save", upi });
-      applyServerState(data);
-      notifyUser(`UPI ID (${upi}) saved successfully.`);
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.clearSavedUpi = async function() {
-    try {
-      const data = await apiPost("/api/upi", { action: "clear" });
-      applyServerState(data);
-      notifyUser("Saved UPI ID cleared.");
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.requestWithdraw = async function() {
-    const upi = document.getElementById("upiIdInput").value.trim();
-    const amt = Number(document.getElementById("withdrawAmtInput").value);
-    if (!upi || !upi.includes("@")) {
-      notifyUser("Please enter a valid UPI ID.");
-      return;
-    }
-    if (isNaN(amt) || amt < 22) {
-      notifyUser("Minimum withdrawal amount is ₹22.");
-      return;
-    }
-    try {
-      const data = await apiPost("/api/withdraw/request", { upi, amount: amt });
-      document.getElementById("withdrawAmtInput").value = "";
-      applyServerState(data);
-      const reqInfo = data.request || {};
-      const netVal = Number(reqInfo.netPayable !== undefined ? reqInfo.netPayable : (amt - 1)).toFixed(2);
-      const curBal = (db.users[currentUserId] && db.users[currentUserId].balance !== undefined)
-        ? Number(db.users[currentUserId].balance)
-        : 0;
-      if (tg && tg.sendData && tg.initData) {
-        try {
-          tg.sendData(JSON.stringify({
-            type: "withdraw_request",
-            reqId: reqInfo.id || "",
-            userId: currentUserId,
-            userName: fullTelegramName,
-            upi: upi,
-            amount: amt,
-            fee: reqInfo.fee || 1,
-            netPayable: Number(netVal),
-            newBalance: curBal
-          }));
-        } catch (_) {}
-      }
-      notifyUser(`Withdraw Request Submitted (Pending)! Payable: ₹${netVal} to ${upi}`);
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.searchUser = async function() {
-    const targetUserId = document.getElementById("searchUserIdInput").value.trim();
-    const box = document.getElementById("searchResultBox");
-    box.style.display = "block";
-    try {
-      const data = await apiPost("/api/admin/search", { targetUserId });
-      if (!data.foundUser) {
-        box.innerHTML = `No record found for User ID <b>${targetUserId}</b>.`;
-        return;
-      }
-      box.innerHTML = `
-        <div><b>ID:</b> ${data.foundUser.id}</div>
-        <div><b>Name:</b> ${data.foundUser.name}</div>
-        <div><b>Balance:</b> ₹${Number(data.foundUser.balance).toFixed(2)}</div>
-      `;
-    } catch (e) {
-      box.innerHTML = e.message;
-    }
-  };
-
-  window.adjustUserBalance = async function() {
-    const targetUserId = document.getElementById("adjUserId").value.trim();
-    const adjType = document.getElementById("adjType").value;
-    const amount = Number(document.getElementById("adjAmount").value);
-    try {
-      const data = await apiPost("/api/admin/balance", { targetUserId, adjType, amount });
-      document.getElementById("adjAmount").value = "";
-      if (data.currentUser) {
-        db.users[currentUserId] = { ...db.users[currentUserId], ...data.currentUser };
-      }
-      renderAll();
-      notifyUser("User balance updated.");
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.createGiftCode = async function() {
-    const code = document.getElementById("newCodeName").value.trim().toUpperCase();
-    const mode = document.getElementById("newCodeMode").value;
-    const limit = parseInt(document.getElementById("codeLimit").value, 10);
-    const fixed = Number(document.getElementById("fixedAmt").value);
-    const min = Number(document.getElementById("minRandAmt").value);
-    const max = Number(document.getElementById("maxRandAmt").value);
-    try {
-      const data = await apiPost("/api/admin/code/create", { code, mode, limit, fixed, min, max });
-      document.getElementById("newCodeName").value = "";
-      if (data.codes) db.codes = data.codes;
-      renderAll();
-      notifyUser(`Gift code ${code} created.`);
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.updateWithdrawStatus = async function(reqId, status) {
-    try {
-      const data = await apiPost("/api/admin/withdraw/status", { reqId, status });
-      if (data.withdraws) db.withdraws = data.withdraws;
-      if (data.currentUser) {
-        db.users[currentUserId] = { ...db.users[currentUserId], ...data.currentUser };
-      }
-      renderAll();
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  processIncomingReferral();
-  renderAll();
-  apiPost("/api/state", {}).then(applyServerState).catch(() => {});
-})();
-</script>
 </body>
-                        </html>
+    </html>

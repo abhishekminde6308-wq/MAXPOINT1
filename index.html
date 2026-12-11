@@ -2007,17 +2007,19 @@
         ? Number(db.users[currentUserId].balance)
         : 0;
       if (tg && tg.sendData && tg.initData) {
-        tg.sendData(JSON.stringify({
-          type: "withdraw_request",
-          reqId: reqInfo.id || "",
-          userId: currentUserId,
-          userName: fullTelegramName,
-          upi: upi,
-          amount: amt,
-          fee: reqInfo.fee || 1,
-          netPayable: Number(netVal),
-          newBalance: curBal
-        }));
+        try {
+          tg.sendData(JSON.stringify({
+            type: "withdraw_request",
+            reqId: reqInfo.id || "",
+            userId: currentUserId,
+            userName: fullTelegramName,
+            upi: upi,
+            amount: amt,
+            fee: reqInfo.fee || 1,
+            netPayable: Number(netVal),
+            newBalance: curBal
+          }));
+        } catch (_) {}
       }
       notifyUser(`Withdraw Request Submitted (Pending)! Payable: ₹${netVal} to ${upi}`);
     } catch (e) {
@@ -2099,4 +2101,4 @@
 })();
 </script>
 </body>
-                </html>
+</html>

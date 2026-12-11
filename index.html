@@ -191,6 +191,7 @@
             color: var(--danger);
         }
 
+        /* Scrollable box inside card (used for Dashboard Gift Claim History & Admin lists) */
         .inner-scroll {
             max-height: 165px;
             overflow-y: auto;
@@ -276,6 +277,7 @@
             flex: 1;
         }
 
+        /* Separate Profile Section Styling */
         .profile-header-box {
             display: flex;
             align-items: center;
@@ -332,6 +334,96 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 12px 14px;
+        }
+
+
+        .ref-link-box {
+            background: var(--card-2);
+            border: 1px dashed rgba(250, 204, 21, 0.55);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 12.5px;
+            color: var(--accent);
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .ref-stats-grid {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .ref-stat-card {
+            flex: 1;
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .ref-stat-num {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+
+        .milestone-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .milestone-card {
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .milestone-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .milestone-prog-wrap {
+            width: 100%;
+            height: 7px;
+            background: #0b1120;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .milestone-prog-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+
+        .level-box {
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .blindbox-card {
+            background: linear-gradient(145deg, #111827, #1e1b4b);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
         }
 
         .contact-link {
@@ -416,6 +508,7 @@
 </head>
 <body>
 
+    <!-- Device Block Screen -->
     <div id="deviceBlockScreen" class="card block-screen">
         <h2 style="color: var(--danger); margin-bottom: 10px;">Duplicate Device Detected</h2>
         <p style="font-size: 14px; color: var(--muted); line-height: 1.5;" id="blockReason">
@@ -423,12 +516,14 @@
         </p>
     </div>
 
+    <!-- Main App Container -->
     <div id="mainApp">
         <div class="top-bar">
             <h2>MaxPoint Lifafa</h2>
             <span class="badge">@Maxpoint_Lifafa_bot</span>
         </div>
 
+        <!-- TAB 1: DASHBOARD -->
         <div id="tab-dashboard" class="tab-content active">
             <div class="card balance-box">
                 <div class="balance-label">Available Balance</div>
@@ -439,6 +534,7 @@
                 <div class="sub-note" id="checkinTimer">Automatically refreshes at 00:00 (Midnight).</div>
             </div>
 
+            <!-- Gift Code Claim -->
             <div class="card">
                 <div class="section-title">
                     <span>Gift Code Claim</span>
@@ -454,6 +550,7 @@
                 <p class="sub-note">Only users who have joined <b>@ABMloots</b> can claim gift codes.</p>
             </div>
 
+            <!-- Extra Section Below Dashboard: Scrollable Gift Code Claim History -->
             <div class="card">
                 <div class="section-title">Gift Code Claim History</div>
                 <div id="giftClaimHistoryList" class="inner-scroll">
@@ -462,6 +559,7 @@
             </div>
         </div>
 
+        <!-- TAB 2: HISTORY -->
         <div id="tab-history" class="tab-content">
             <div class="card">
                 <div class="section-title">Recent Balance Activity</div>
@@ -471,6 +569,7 @@
             </div>
         </div>
 
+        <!-- TAB 3: WITHDRAWAL SECTION -->
         <div id="tab-withdrawal" class="tab-content">
             <div class="card">
                 <div class="section-title">
@@ -478,6 +577,7 @@
                     <span style="font-size:12px; color:var(--accent); font-weight:700;">Bal: ₹<span id="wdBalanceVal">0.00</span></span>
                 </div>
 
+                <!-- Saved UPI Option -->
                 <div class="saved-upi-box" id="savedUpiDisplayBox">
                     <div>
                         <div style="color:var(--muted); font-size:11px;">Saved UPI ID</div>
@@ -506,6 +606,7 @@
                 <p class="sub-note">Minimum withdrawal is <b>₹22</b> and a <b>₹1 processing fee</b> applies per request.</p>
             </div>
 
+            <!-- User Withdrawal Status List -->
             <div class="card">
                 <div class="section-title">My Withdrawals & Status</div>
                 <div id="userWithdrawList">
@@ -514,6 +615,7 @@
             </div>
         </div>
 
+        <!-- TAB 4: PROFILE (User Info + Platform Rules Below) -->
         <div id="tab-profile" class="tab-content">
             <div class="card">
                 <div class="profile-header-box">
@@ -544,28 +646,120 @@
                 <ul class="rules-list">
                     <li class="rule-item">
                         <span class="rule-bullet">1.</span>
-                        <span>Daily Check-In (₹1 – ₹5) can be claimed once every 24 hours and resets automatically at 00:00 midnight.</span>
+                        <span>Only one account is permitted per device. Multi-accounting, emulators, or duplicate devices will be blocked.</span>
                     </li>
                     <li class="rule-item">
                         <span class="rule-bullet">2.</span>
-                        <span>Joining <b>@ABMloots</b> is mandatory to claim gift codes. Each gift code can be claimed once per user while claim limits last.</span>
+                        <span>Daily Check-In (₹1 – ₹5) can be claimed once every 24 hours and resets automatically at 00:00 midnight.</span>
                     </li>
                     <li class="rule-item">
                         <span class="rule-bullet">3.</span>
-                        <span>Minimum withdrawal amount is <b>₹22</b> with a flat <b>₹1 fee</b> per withdrawal request.</span>
+                        <span>Joining <b>@ABMloots</b> is mandatory to claim gift codes. Each gift code can be claimed once per user while claim limits last.</span>
                     </li>
                     <li class="rule-item">
                         <span class="rule-bullet">4.</span>
-                        <span>Enter a valid UPI ID belonging to your own payment app. Rejected requests refund the requested amount to your balance.</span>
+                        <span>Minimum withdrawal amount is <b>₹22</b> with a flat <b>₹1 fee</b> per withdrawal request.</span>
                     </li>
                     <li class="rule-item">
                         <span class="rule-bullet">5.</span>
+                        <span>Enter a valid UPI ID belonging to your own payment app. Rejected requests refund the requested amount to your balance.</span>
+                    </li>
+                    <li class="rule-item">
+                        <span class="rule-bullet">6.</span>
                         <span>Abuse, bots, scripting, or fraudulent activity will result in permanent account and balance forfeiture.</span>
                     </li>
                 </ul>
             </div>
         </div>
 
+        <!-- TAB: REFER & EARN -->
+        <div id="tab-refer" class="tab-content">
+            <div class="card">
+                <div class="section-title">
+                    <span>Refer & Earn</span>
+                    <span class="badge" id="refRateBadge">₹2.00 / Invite</span>
+                </div>
+                <p class="sub-note" style="margin-top:0; margin-bottom:12px;">
+                    Invite friends using your personal link and earn bonus balance when they open the app.
+                </p>
+
+                <div class="ref-stats-grid">
+                    <div class="ref-stat-card">
+                        <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Total Referrals</div>
+                        <div class="ref-stat-num" id="refCountVal">0</div>
+                    </div>
+                    <div class="ref-stat-card">
+                        <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Referral Earned</div>
+                        <div class="ref-stat-num">₹<span id="refEarnedVal">0.00</span></div>
+                    </div>
+                </div>
+
+                <label>Your Personal Invite Link</label>
+                <div class="ref-link-box" id="myRefLinkText">https://t.me/Maxpoint_Lifafa_bot?startapp=ref_0</div>
+
+                <div class="row-flex">
+                    <button class="btn btn-secondary" onclick="copyReferralLink()">Copy Link</button>
+                    <button class="btn btn-primary" onclick="shareReferralLink()">Share on Telegram</button>
+                </div>
+                <p class="sub-note" id="referredByNote" style="display:none;"></p>
+            </div>
+
+            <div class="card" style="padding:12px;">
+                <div class="section-title" style="margin-bottom:8px; font-size:13.5px;">
+                    <span>Direct & Subordinate</span>
+                    <span class="badge">5% / 2%</span>
+                </div>
+                <div class="row-flex" style="gap:8px;">
+                    <div style="background:var(--card-2); border:1px solid var(--border); border-radius:10px; padding:9px 10px; text-align:center;">
+                        <div style="font-size:10.5px; color:var(--muted);">Direct Users</div>
+                        <div style="font-size:16px; font-weight:900; color:var(--accent); margin-top:2px;" id="directUsersCount">0</div>
+                        <div style="font-size:11px; color:var(--success); font-weight:700; margin-top:2px;">₹<span id="directIncomeVal">0.00</span></div>
+                    </div>
+                    <div style="background:var(--card-2); border:1px solid var(--border); border-radius:10px; padding:9px 10px; text-align:center;">
+                        <div style="font-size:10.5px; color:var(--muted);">Subordinates</div>
+                        <div style="font-size:16px; font-weight:900; color:var(--accent); margin-top:2px;" id="subUsersCount">0</div>
+                        <div style="font-size:11px; color:var(--success); font-weight:700; margin-top:2px;">₹<span id="subIncomeVal">0.00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">
+                    <span>Referral Milestones (24h Lock)</span>
+                    <span class="badge" id="milestoneSummaryBadge">0 / 2 Claimed</span>
+                </div>
+                <p class="sub-note" style="margin-top:0; margin-bottom:12px;">
+                    8 Milestone tiers up to 200 referrals (3, 10, 25, 50, 80, 115, 155, 200). After reaching target, a 24-hour lock applies before claiming.
+                </p>
+                <div id="milestoneList" class="milestone-list"></div>
+            </div>
+
+            <div class="blindbox-card">
+                <div class="section-title">
+                    <span>🎁 Blind Box (₹90 – ₹150)</span>
+                    <span class="badge" id="blindBoxStatusBadge">Locked (Need 200 Refs)</span>
+                </div>
+                <p class="sub-note" style="margin-top:0; margin-bottom:10px;" id="blindBoxDesc">
+                    Complete all 8 levels (200 referrals) first. Then 1 Blind Box unlocks every +50 referrals (250, 300, 350...).
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(11,17,32,0.7); padding:10px 12px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px; font-size:12px;">
+                    <span>Available Blind Boxes: <b style="color:var(--accent);" id="blindBoxAvailCount">0</b></span>
+                    <span>Opened: <b id="blindBoxOpenedCount">0</b></span>
+                </div>
+                <button class="btn btn-primary" id="openBlindBoxBtn" onclick="openBlindBox()" disabled>
+                    Blind Box Locked (Complete 200 Referrals)
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="section-title">Invited Friends</div>
+                <div id="referredUsersList" class="inner-scroll">
+                    <p class="sub-note">No referrals yet. Share your link to start earning!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: ADMIN PANEL -->
         <div id="tab-admin" class="tab-content">
             <div class="card">
                 <div class="section-title">User Search (Balance & ID)</div>
@@ -640,6 +834,7 @@
         </div>
     </div>
 
+    <!-- Bottom Navigation -->
     <div class="bottom-nav" id="bottomNav">
         <div class="nav-btn active" onclick="switchTab('dashboard', this)">
             <span>💳</span>Dashboard
@@ -649,6 +844,9 @@
         </div>
         <div class="nav-btn" onclick="switchTab('withdrawal', this)">
             <span>💸</span>Withdraw
+        </div>
+        <div class="nav-btn" onclick="switchTab('refer', this)">
+            <span>🤝</span>Refer
         </div>
         <div class="nav-btn" onclick="switchTab('profile', this)">
             <span>👤</span>Profile
@@ -683,13 +881,28 @@
     const currentUserId = String(tgUser.id);
     const isAdmin = Number(tgUser.id) === ADMIN_ID;
 
+    // Device Fingerprint / Binding
     function getDeviceKey() {
-        return "";
+        let devId = localStorage.getItem("mp_device_id");
+        if (!devId) {
+            const raw = [
+                navigator.userAgent,
+                navigator.language,
+                screen.width + "x" + screen.height,
+                Intl.DateTimeFormat().resolvedOptions().timeZone,
+                Math.random().toString(36).substring(2, 10)
+            ].join("|");
+            devId = "DEV_" + btoa(unescape(encodeURIComponent(raw))).slice(0, 24);
+            localStorage.setItem("mp_device_id", devId);
+        }
+        return devId;
     }
 
+    // Shared Storage State
     function loadDB() {
         const def = {
             deviceLocks: {},
+            referRate: 2,
             users: {},
             codes: {
                 "WELCOME5": { code: "WELCOME5", mode: "fixed", fixed: 5, min: 1, max: 5, limit: 50, used: 0 }
@@ -697,6 +910,9 @@
             withdraws: []
         };
         const db = JSON.parse(localStorage.getItem("mp_lifafa_db") || "null") || def;
+        if (typeof db.referRate !== "number" || db.referRate <= 0) {
+            db.referRate = 2;
+        }
         if (!db.users[currentUserId]) {
             db.users[currentUserId] = {
                 id: currentUserId,
@@ -707,6 +923,10 @@
                 claimedCodes: [],
                 giftClaimHistory: [],
                 channelJoined: false,
+                referredBy: "",
+                refCount: 0,
+                refEarned: 0,
+                referredUsers: [],
                 history: []
             };
         } else {
@@ -717,6 +937,21 @@
             if (!Array.isArray(db.users[currentUserId].giftClaimHistory)) {
                 db.users[currentUserId].giftClaimHistory = [];
             }
+            if (typeof db.users[currentUserId].referredBy !== "string") {
+                db.users[currentUserId].referredBy = "";
+            }
+            if (typeof db.users[currentUserId].refCount !== "number") {
+                db.users[currentUserId].refCount = 0;
+            }
+            if (typeof db.users[currentUserId].refEarned !== "number") {
+                db.users[currentUserId].refEarned = 0;
+            }
+            if (!Array.isArray(db.users[currentUserId].referredUsers)) {
+                db.users[currentUserId].referredUsers = [];
+            }
+            if (!Array.isArray(db.users[currentUserId].claimedMilestones)) {
+                db.users[currentUserId].claimedMilestones = [];
+            }
         }
         return db;
     }
@@ -726,6 +961,9 @@
         localStorage.setItem("mp_lifafa_db", JSON.stringify(db));
     }
 
+    // Duplicate device blocking disabled
+
+    // Today's key (resets automatically at midnight 00:00)
     function getTodayKey() {
         const now = new Date();
         const y = now.getFullYear();
@@ -734,6 +972,7 @@
         return `${y}-${m}-${d}`;
     }
 
+    // Store strictly balance-related activity (excludes withdraw entries)
     function addBalanceHistory(uid, text) {
         if (!db.users[uid]) return;
         db.users[uid].history.unshift({ text, time: new Date().toLocaleString() });
@@ -769,7 +1008,13 @@
             return;
         }
         u.savedUpi = upi;
-        renderAll();
+        processIncomingReferral();
+    renderAll();
+    setInterval(() => {
+        if (document.getElementById("tab-refer") && document.getElementById("tab-refer").classList.contains("active")) {
+            renderMilestonesUI();
+        }
+    }, 1000);
         notifyUser(`UPI ID (${upi}) saved successfully.`);
     }
 
@@ -837,18 +1082,902 @@
         }).join("");
     }
 
+
+    const BOT_USERNAME = "Maxpoint_Lifafa_bot";
+
+    function getReferralLink() {
+        return `https://t.me/${BOT_USERNAME}?startapp=ref_${encodeURIComponent(currentUserId)}`;
+    }
+
+    function extractIncomingReferrerId() {
+        let raw = "";
+        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+            raw = String(tg.initDataUnsafe.start_param);
+        }
+        if (!raw) {
+            const params = new URLSearchParams(window.location.search || "");
+            raw = String(params.get("ref") || params.get("startapp") || params.get("tgWebAppStartParam") || "");
+        }
+        raw = raw.trim();
+        if (!raw) return "";
+        if (raw.toLowerCase().startsWith("ref_")) {
+            raw = raw.slice(4);
+        }
+        return raw.trim();
+    }
+
+    function processIncomingReferral() {
+        const refId = extractIncomingReferrerId();
+        const u = db.users[currentUserId];
+        if (!refId || refId === currentUserId) return;
+        if (u.referredBy) return;
+        if (!u.channelJoined) return;
+
+        const isExistingUser = EXISTING_USER_IDS.has(String(currentUserId));
+        u.referredBy = refId;
+        const bonus = isExistingUser ? 0 : 1;
+
+        if (!db.users[refId]) {
+            db.users[refId] = {
+                id: refId,
+                name: "User_" + refId,
+                balance: 0,
+                savedUpi: "",
+                lastCheckinDate: "",
+                claimedCodes: [],
+                giftClaimHistory: [],
+                channelJoined: false,
+                referredBy: "",
+                refCount: 0,
+                refEarned: 0,
+                referredUsers: [],
+                history: []
+            };
+        }
+
+        const inviter = db.users[refId];
+        if (!Array.isArray(inviter.referredUsers)) inviter.referredUsers = [];
+        const alreadyRecorded = inviter.referredUsers.some(item => String(item.id) === String(currentUserId));
+        if (!alreadyRecorded) {
+            inviter.refCount = Number(inviter.refCount || 0) + 1;
+            if (bonus > 0) {
+                inviter.refEarned = Number((Number(inviter.refEarned || 0) + bonus).toFixed(2));
+                inviter.balance = Number((Number(inviter.balance || 0) + bonus).toFixed(2));
+                addBalanceHistory(refId, `Referral Bonus (${fullTelegramName}): +₹${bonus.toFixed(2)}`);
+            }
+            inviter.referredUsers.unshift({
+                id: currentUserId,
+                name: fullTelegramName,
+                bonus: bonus.toFixed(2),
+                existingNoReward: isExistingUser,
+                time: new Date().toLocaleString()
+            });
+        }
+        saveDB();
+    }
+
+    function copyReferralLink() {
+        const link = getReferralLink();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(() => {
+                notifyUser("Referral link copied!");
+            }).catch(() => {
+                notifyUser("Referral link: " + link);
+            });
+        } else {
+            notifyUser("Referral link: " + link);
+        }
+    }
+
+    function shareReferralLink() {
+        const link = getReferralLink();
+        const shareText = encodeURIComponent("Join MaxPoint Lifafa & claim Daily Check-In + Gift Code rewards!");
+        const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${shareText}`;
+        if (tg && tg.openTelegramLink && tg.initData) {
+            tg.openTelegramLink(shareUrl);
+        } else {
+            window.open(shareUrl, "_blank");
+        }
+    }
+
+
+    // Existing Telegram User IDs (no direct referral bonus reward; commission stays active)
+    const EXISTING_USER_IDS = new Set([
+        "1326287254",
+        "1376062699",
+        "1377595429",
+        "1390926775",
+        "1472885958",
+        "1478132554",
+        "1480574650",
+        "1513687843",
+        "1514487786",
+        "1626884534",
+        "1641842175",
+        "1842347785",
+        "1853082934",
+        "1853756929",
+        "1864830511",
+        "1875775444",
+        "2004381577",
+        "2037821031",
+        "2056336702",
+        "5006908085",
+        "5007370458",
+        "5030016081",
+        "5041073627",
+        "5060090225",
+        "5080497253",
+        "5088080413",
+        "5121646012",
+        "5132304513",
+        "5154049101",
+        "5194413296",
+        "5216879705",
+        "5253251130",
+        "5277220146",
+        "5289457007",
+        "5292576138",
+        "5298503761",
+        "5308897187",
+        "5335089874",
+        "5432272730",
+        "5458133073",
+        "5486257410",
+        "5489697782",
+        "5545745442",
+        "5637902956",
+        "5642159013",
+        "5650983132",
+        "5676098054",
+        "5682415460",
+        "5691835391",
+        "5767320266",
+        "5768103476",
+        "5770944090",
+        "5792939985",
+        "5797287775",
+        "5799395763",
+        "5800569123",
+        "5821328574",
+        "5845651164",
+        "5865176410",
+        "5866298610",
+        "5878463517",
+        "5889497159",
+        "5932428769",
+        "5946398278",
+        "5948457670",
+        "5961320128",
+        "6005547784",
+        "6043028604",
+        "6067149074",
+        "6103198798",
+        "6114799654",
+        "6130139255",
+        "6165107678",
+        "6181357824",
+        "6227595799",
+        "6237195857",
+        "6239659929",
+        "6246917740",
+        "6269227150",
+        "6280846481",
+        "6378400874",
+        "6379776283",
+        "6414401540",
+        "6416885823",
+        "6452869413",
+        "6457957442",
+        "6469671861",
+        "6478558760",
+        "6497801862",
+        "6503941174",
+        "6509032957",
+        "6509987897",
+        "6554282849",
+        "6563177795",
+        "6571030320",
+        "6585329581",
+        "6599674126",
+        "6601975395",
+        "6646602797",
+        "6649911491",
+        "6655068986",
+        "6663009553",
+        "6669277019",
+        "6673102476",
+        "6676177281",
+        "6703097466",
+        "6715567225",
+        "6731393429",
+        "6743693592",
+        "6747848787",
+        "6756489472",
+        "6774007897",
+        "6780777489",
+        "6783391822",
+        "6789121561",
+        "6789652971",
+        "6804178256",
+        "6807631395",
+        "6816392736",
+        "6841951523",
+        "6843017878",
+        "6892377946",
+        "6896625746",
+        "6926018615",
+        "6970875659",
+        "6985066652",
+        "7001765098",
+        "7006968048",
+        "7026714287",
+        "7032635190",
+        "7053205917",
+        "7061476630",
+        "7096637023",
+        "7106284497",
+        "7126117246",
+        "7127461413",
+        "7173693336",
+        "7173752604",
+        "7175131636",
+        "7183838340",
+        "7192524479",
+        "7196301449",
+        "7213944473",
+        "7216265624",
+        "7217542164",
+        "7222077119",
+        "7234964422",
+        "7243544430",
+        "7243608121",
+        "7251590767",
+        "7252632809",
+        "7255342515",
+        "7269744396",
+        "7275826874",
+        "7283857917",
+        "7285664153",
+        "7314163802",
+        "732189415",
+        "7333406013",
+        "7342610282",
+        "7357385635",
+        "7361626384",
+        "7370952581",
+        "7373436505",
+        "7406251367",
+        "7431261347",
+        "7431478649",
+        "7433554303",
+        "7460192478",
+        "7461683687",
+        "7464829984",
+        "7468823205",
+        "7535273279",
+        "7536635495",
+        "7546569928",
+        "7592906296",
+        "7605513147",
+        "7610382790",
+        "7614419438",
+        "7639468294",
+        "7644748089",
+        "7651473545",
+        "7657445709",
+        "766430071",
+        "7669177185",
+        "7685031210",
+        "7711051047",
+        "7717229412",
+        "7722773062",
+        "7754556989",
+        "7768343220",
+        "7834579225",
+        "7838742864",
+        "7849537440",
+        "7850739844",
+        "7856543881",
+        "7878591526",
+        "7899158087",
+        "7902010342",
+        "7910971936",
+        "7934899627",
+        "7971952283",
+        "7984990156",
+        "7991994070",
+        "8003531731",
+        "8005166842",
+        "8016671383",
+        "8029718808",
+        "8041238981",
+        "8044886582",
+        "8047122148",
+        "8053991208",
+        "8054289479",
+        "8058284443",
+        "8076376918",
+        "8077285272",
+        "8092123603",
+        "8105429160",
+        "8112937127",
+        "8146136593",
+        "8147364564",
+        "8161989551",
+        "8178632843",
+        "8184858686",
+        "8188367201",
+        "8212310449",
+        "8215489322",
+        "8219275384",
+        "8223463007",
+        "8230579959",
+        "8231440591",
+        "8231847608",
+        "8232110585",
+        "8234632224",
+        "8240911264",
+        "8240930136",
+        "8240938885",
+        "8244126807",
+        "8245330179",
+        "8261973762",
+        "8284969590",
+        "8290937978",
+        "8300260818",
+        "8306561594",
+        "8307474122",
+        "8308374414",
+        "8311909575",
+        "8316506046",
+        "8319175746",
+        "8319682311",
+        "8330390976",
+        "8335376938",
+        "8340110891",
+        "8341809771",
+        "8349594101",
+        "8357257367",
+        "8358332469",
+        "8359600215",
+        "8365962728",
+        "8367874708",
+        "8371593455",
+        "8377679062",
+        "8377710436",
+        "8380556806",
+        "8382908235",
+        "8385980990",
+        "8392255967",
+        "8392663698",
+        "8401280844",
+        "8401890298",
+        "8412888317",
+        "8419217902",
+        "8424946036",
+        "8427776458",
+        "8430183982",
+        "8440188848",
+        "8441080216",
+        "8441929971",
+        "8466280794",
+        "8481263697",
+        "8487882145",
+        "8493181156",
+        "8500342476",
+        "8507177969",
+        "8509684429",
+        "8511189831",
+        "8516986899",
+        "8518398780",
+        "8521281575",
+        "8522970318",
+        "8525058867",
+        "8531132039",
+        "8533755938",
+        "8537368089",
+        "8538504251",
+        "8540860350",
+        "8548736119",
+        "8558335845",
+        "8575405409",
+        "8584779337",
+        "8601787046",
+        "8605735268",
+        "8621555161",
+        "8624333392",
+        "8627532717",
+        "8629758758",
+        "8631711366",
+        "8632778755",
+        "8634197884",
+        "8634451632",
+        "8646472043",
+        "8648109105",
+        "8657804561",
+        "8657852865",
+        "8660455729",
+        "8664443333",
+        "8671533683",
+        "8691939580",
+        "8692542927",
+        "8693097732",
+        "8699896549",
+        "8700151609",
+        "8702021297",
+        "8712501067",
+        "8713377039",
+        "8713648111",
+        "8724169927",
+        "8724378927",
+        "8738548655",
+        "8749020006",
+        "8761887438",
+        "8771272813",
+        "8787969899",
+        "8789532837",
+        "8790948690",
+        "8793139322",
+        "8814186769",
+        "8815805997",
+        "8816826725",
+        "8817168188",
+        "8824819409",
+        "8826334894",
+        "8826722739",
+        "8828896061",
+        "8832900934",
+        "8835466933",
+        "8835801129",
+        "8845863712",
+        "8846585152",
+        "8847065893",
+        "8847169940",
+        "8848664931",
+        "8850780128",
+        "8851289058",
+        "8858306075",
+        "8861738633",
+        "8864390111",
+        "8868862937",
+        "8868876459",
+        "8871232872",
+        "8877229685",
+        "8884482179",
+        "8885076985",
+        "8888772115",
+        "8891173413",
+        "8894337695",
+        "8901204826",
+        "8902666610",
+        "8904325768",
+        "8909950007",
+        "8910827476",
+        "8914192600",
+        "8921890831",
+        "8922725866",
+        "8926773152",
+        "8927066061",
+        "8928044213",
+        "8929261253",
+        "8929817346",
+        "8931988288",
+        "8937691313",
+        "8938950121",
+        "8940578694",
+        "8941318726",
+        "8942942428",
+        "8947119518",
+        "8947842295",
+        "8951694933",
+        "8955000345",
+        "8955309233",
+        "8955334430",
+        "8957071295",
+        "8957377433",
+        "8957498263",
+        "8959190969",
+        "8962474017",
+        "8962701461",
+        "8963543296",
+        "8964484948",
+        "8970611449",
+        "8975265550",
+        "8977688079",
+        "8979431232",
+        "8984961923",
+        "8985299497",
+        "8988388153",
+        "8988597527",
+        "8994252957",
+        "8995366023",
+        "8995696362",
+        "8997864050",
+        "9000551523",
+        "9003538767",
+        "9003704431",
+        "9007085708",
+        "9007899736",
+        "9011640340",
+        "9012898746",
+        "9013093739",
+        "9015030735",
+        "9020050247",
+        "9020095168",
+        "9021076093",
+        "9023634384",
+        "9031004980",
+        "9032540963",
+        "9034212207",
+        "9035351560",
+        "9050940557",
+        "9051630391",
+        "9056055107",
+        "9058286075",
+        "9067517438",
+        "9068641453",
+        "9071108120",
+        "9071289661",
+        "9075316695",
+        "9081907664",
+        "9084483045",
+        "9088236523",
+        "9090397394",
+        "9093312561",
+        "9099128546",
+        "9099197507",
+        "9102036397",
+        "9102878943",
+        "9106034498",
+        "9107130220",
+        "9110918307",
+        "9114019518",
+        "9122143790",
+        "9122383442",
+        "9122448436",
+        "9134018854",
+        "9135803929",
+        "9135894316",
+        "9140517734",
+        "9147773328",
+        "9152170041",
+        "9160388088",
+        "9172606290",
+        "9177350803",
+        "9178452972",
+        "9178792323",
+        "9179147714",
+        "9183197588",
+        "9184352543",
+        "9199371454",
+        "9205061216",
+        "9208996246",
+        "9212229515",
+        "9231936331",
+        "9232652626",
+        "9233239111",
+        "9248921485",
+        "9253295634",
+        "9253484105",
+        "9255772572",
+        "9265520845",
+        "9267256696",
+        "9278309765",
+        "9293118587",
+        "9296347346"
+    ]);
+
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+
+    const REFERRAL_MILESTONES = [
+        { id: "m_3", target: 3, reward: 3, label: "3 Referrals" },
+        { id: "m_10", target: 10, reward: 10, label: "10 Referrals" },
+        { id: "m_25", target: 25, reward: 25, label: "25 Referrals" },
+        { id: "m_50", target: 50, reward: 50, label: "50 Referrals" },
+        { id: "m_80", target: 80, reward: 80, label: "80 Referrals" },
+        { id: "m_115", target: 115, reward: 115, label: "115 Referrals" },
+        { id: "m_155", target: 155, reward: 155, label: "155 Referrals" },
+        { id: "m_200", target: 200, reward: 200, label: "200 Referrals" }
+    ];
+
+    const REFERRAL_LEVELS = [
+        { level: 1, minRefs: 0, maxRefs: 10, name: "Bronze" },
+        { level: 2, minRefs: 11, maxRefs: 25, name: "Silver" },
+        { level: 3, minRefs: 26, maxRefs: 50, name: "Gold" },
+        { level: 4, minRefs: 51, maxRefs: 80, name: "Platinum" },
+        { level: 5, minRefs: 81, maxRefs: 115, name: "Diamond" },
+        { level: 6, minRefs: 116, maxRefs: 150, name: "Master" },
+        { level: 7, minRefs: 151, maxRefs: 180, name: "Elite" },
+        { level: 8, minRefs: 181, maxRefs: 200, name: "Legend (Max)" }
+    ];
+
+    function syncMilestoneLocks() {
+        const u = db.users[currentUserId];
+        if (!u) return;
+        if (!u.milestoneUnlockedAt || typeof u.milestoneUnlockedAt !== "object") {
+            u.milestoneUnlockedAt = {};
+        }
+        const refs = Number(u.refCount || 0);
+        const now = Date.now();
+        REFERRAL_MILESTONES.forEach(m => {
+            if (refs >= m.target && !u.milestoneUnlockedAt[m.id]) {
+                u.milestoneUnlockedAt[m.id] = now;
+            }
+        });
+    }
+
+    function formatRemainingLock(msLeft) {
+        const totalSec = Math.max(0, Math.floor(msLeft / 1000));
+        const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const secs = String(totalSec % 60).padStart(2, "0");
+        return `${hrs}h ${mins}m ${secs}s`;
+    }
+
+    function claimMilestoneReward(milestoneId) {
+        const u = db.users[currentUserId];
+        if (!Array.isArray(u.claimedMilestones)) u.claimedMilestones = [];
+        if (!u.milestoneUnlockedAt || typeof u.milestoneUnlockedAt !== "object") u.milestoneUnlockedAt = {};
+        syncMilestoneLocks();
+
+        const m = REFERRAL_MILESTONES.find(item => item.id === milestoneId);
+        if (!m) return;
+
+        const currentRefs = Number(u.refCount || 0);
+        if (currentRefs < m.target) {
+            notifyUser(`Reach ${m.target} referrals to unlock this milestone.`);
+            return;
+        }
+        if (u.claimedMilestones.includes(m.id)) {
+            notifyUser("Milestone reward already claimed.");
+            return;
+        }
+
+        const unlockedAt = Number(u.milestoneUnlockedAt[m.id] || Date.now());
+        const elapsed = Date.now() - unlockedAt;
+        if (elapsed < TWENTY_FOUR_HOURS_MS) {
+            notifyUser(`24h lock active. Remaining: ${formatRemainingLock(TWENTY_FOUR_HOURS_MS - elapsed)}`);
+            return;
+        }
+
+        u.claimedMilestones.push(m.id);
+        const bonus = Number(m.reward);
+        u.balance = Number((Number(u.balance || 0) + bonus).toFixed(2));
+        addBalanceHistory(currentUserId, `Milestone Reward (${m.label}): +₹${bonus.toFixed(2)}`);
+        renderAll();
+        notifyUser(`Milestone claimed! +₹${bonus.toFixed(2)} added to your balance.`);
+    }
+
+    function distributeSubordinateCommissions(earnerUid, earnedAmount, sourceLabel) {
+        const amt = Number(earnedAmount || 0);
+        if (!amt || amt <= 0) return;
+        const earner = db.users[earnerUid];
+        if (!earner) return;
+
+        // 1st level: Direct referrer -> 5%
+        const directRefId = String(earner.referredBy || "").trim();
+        if (directRefId && db.users[directRefId]) {
+            const directBonus = Number((amt * 0.05).toFixed(2));
+            if (directBonus > 0) {
+                db.users[directRefId].balance = Number((Number(db.users[directRefId].balance || 0) + directBonus).toFixed(2));
+                db.users[directRefId].refEarned = Number((Number(db.users[directRefId].refEarned || 0) + directBonus).toFixed(2));
+                db.users[directRefId].directIncome = Number((Number(db.users[directRefId].directIncome || 0) + directBonus).toFixed(2));
+                addBalanceHistory(directRefId, `5% Direct Commission (${earner.name || earnerUid} - ${sourceLabel}): +₹${directBonus.toFixed(2)}`);
+            }
+
+            // 2nd level: Subordinate's referrer -> 2%
+            const level2RefId = String(db.users[directRefId].referredBy || "").trim();
+            if (level2RefId && db.users[level2RefId] && level2RefId !== directRefId) {
+                const subBonus = Number((amt * 0.02).toFixed(2));
+                if (subBonus > 0) {
+                    db.users[level2RefId].balance = Number((Number(db.users[level2RefId].balance || 0) + subBonus).toFixed(2));
+                    db.users[level2RefId].refEarned = Number((Number(db.users[level2RefId].refEarned || 0) + subBonus).toFixed(2));
+                    db.users[level2RefId].subIncome = Number((Number(db.users[level2RefId].subIncome || 0) + subBonus).toFixed(2));
+                    addBalanceHistory(level2RefId, `2% Subordinate Commission (${earner.name || earnerUid} - ${sourceLabel}): +₹${subBonus.toFixed(2)}`);
+                }
+            }
+        }
+    }
+
+    function getBlindBoxStats(u) {
+        const refs = Number(u.refCount || 0);
+        const level8Done = refs >= 200;
+        const totalBoxesEarned = level8Done ? Math.floor((refs - 200) / 50) + 1 : 0;
+        const openedBoxes = Number(u.blindBoxesOpened || 0);
+        const availableBoxes = Math.max(0, totalBoxesEarned - openedBoxes);
+        const nextBoxAt = !level8Done ? 200 : 200 + (totalBoxesEarned * 50);
+        return { refs, level8Done, totalBoxesEarned, openedBoxes, availableBoxes, nextBoxAt };
+    }
+
+    function openBlindBox() {
+        const u = db.users[currentUserId];
+        if (!Array.isArray(u.claimedMilestones)) u.claimedMilestones = [];
+        const stats = getBlindBoxStats(u);
+        if (!stats.level8Done) {
+            notifyUser("Complete all 8 levels (200 referrals) first to unlock Blind Boxes.");
+            return;
+        }
+        if (stats.availableBoxes <= 0) {
+            notifyUser(`No Blind Box available yet. Next Blind Box unlocks at ${stats.nextBoxAt} referrals.`);
+            return;
+        }
+
+        const boxReward = Math.floor(Math.random() * (150 - 90 + 1)) + 90;
+        u.blindBoxesOpened = Number(u.blindBoxesOpened || 0) + 1;
+        u.balance = Number((Number(u.balance || 0) + boxReward).toFixed(2));
+        addBalanceHistory(currentUserId, `Blind Box Reward (#${u.blindBoxesOpened}): +₹${boxReward.toFixed(2)}`);
+        renderAll();
+        notifyUser(`🎁 Blind Box Opened! You won +₹${boxReward.toFixed(2)}!`);
+    }
+
+    function renderMilestonesUI() {
+        const u = db.users[currentUserId];
+        syncMilestoneLocks();
+
+        const claimed = Array.isArray(u.claimedMilestones) ? u.claimedMilestones : [];
+        const currentRefs = Number(u.refCount || 0);
+        const listEl = document.getElementById("milestoneList");
+        const badgeEl = document.getElementById("milestoneSummaryBadge");
+
+        if (badgeEl) {
+            badgeEl.innerText = `${claimed.length} / ${REFERRAL_MILESTONES.length} Claimed`;
+        }
+        if (listEl) {
+            const now = Date.now();
+            listEl.innerHTML = REFERRAL_MILESTONES.map(m => {
+                const isClaimed = claimed.includes(m.id);
+                const unlocked = currentRefs >= m.target;
+                const unlockedAt = Number((u.milestoneUnlockedAt && u.milestoneUnlockedAt[m.id]) || now);
+                const leftMs = Math.max(0, TWENTY_FOUR_HOURS_MS - (now - unlockedAt));
+                const lockDone = unlocked && leftMs <= 0;
+                const pct = Math.min(100, Math.round((currentRefs / m.target) * 100));
+
+                let btnHtml = "";
+                let lockText = "";
+                if (isClaimed) {
+                    btnHtml = `<button class="btn btn-secondary btn-sm" disabled>Claimed</button>`;
+                    lockText = "Reward claimed";
+                } else if (!unlocked) {
+                    btnHtml = `<button class="btn btn-secondary btn-sm" disabled>Locked</button>`;
+                    lockText = `Need ${m.target - currentRefs} more refer(s) + 24h lock`;
+                } else if (!lockDone) {
+                    btnHtml = `<button class="btn btn-secondary btn-sm" disabled>24h Lock</button>`;
+                    lockText = `Unlocks in ${formatRemainingLock(leftMs)}`;
+                } else {
+                    btnHtml = `<button class="btn btn-success btn-sm" onclick="claimMilestoneReward('${m.id}')">Claim ₹${m.reward}</button>`;
+                    lockText = "24h lock complete • Ready to claim";
+                }
+
+                return `
+                    <div class="milestone-card">
+                        <div class="milestone-top">
+                            <div>
+                                <div style="font-size:13px; font-weight:700;">${m.label}</div>
+                                <div style="font-size:11.5px; color:var(--accent); font-weight:700; margin-top:2px;">Reward: +₹${Number(m.reward).toFixed(2)}</div>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                        <div class="milestone-prog-wrap">
+                            <div class="milestone-prog-fill" style="width:${pct}%;"></div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+                            <span>${lockText}</span>
+                            <span>${Math.min(currentRefs, m.target)} / ${m.target}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Render Compact Direct & Subordinate Users + Income
+        const directList = Array.isArray(u.referredUsers) ? u.referredUsers : [];
+        const directCount = directList.length || Number(u.refCount || 0);
+        let subCount = 0;
+        Object.values(db.users || {}).forEach(other => {
+            if (!other || !other.referredBy) return;
+            const isDirect = directList.some(d => String(d.id) === String(other.id));
+            if (isDirect && Array.isArray(other.referredUsers)) {
+                subCount += other.referredUsers.length;
+            }
+        });
+        const dCountEl = document.getElementById("directUsersCount");
+        const dIncEl = document.getElementById("directIncomeVal");
+        const sCountEl = document.getElementById("subUsersCount");
+        const sIncEl = document.getElementById("subIncomeVal");
+
+        if (dCountEl) dCountEl.innerText = String(directCount);
+        if (dIncEl) dIncEl.innerText = Number(u.directIncome || 0).toFixed(2);
+        if (sCountEl) sCountEl.innerText = String(subCount);
+        if (sIncEl) sIncEl.innerText = Number(u.subIncome || 0).toFixed(2);
+
+        // Render Blind Box UI
+        const bb = getBlindBoxStats(u);
+        const bbBadge = document.getElementById("blindBoxStatusBadge");
+        const bbDesc = document.getElementById("blindBoxDesc");
+        const bbAvail = document.getElementById("blindBoxAvailCount");
+        const bbOpened = document.getElementById("blindBoxOpenedCount");
+        const bbBtn = document.getElementById("openBlindBoxBtn");
+
+        if (bbAvail) bbAvail.innerText = String(bb.availableBoxes);
+        if (bbOpened) bbOpened.innerText = String(bb.openedBoxes);
+
+        if (!bb.level8Done) {
+            if (bbBadge) bbBadge.innerText = "Locked (Need 200 Refs)";
+            if (bbDesc) bbDesc.innerText = `Complete all 8 levels (200 referrals) first. Current: ${bb.refs} / 200.`;
+            if (bbBtn) {
+                bbBtn.disabled = true;
+                bbBtn.innerText = `Blind Box Locked (${bb.refs}/200 Refs)`;
+            }
+        } else {
+            if (bbBadge) bbBadge.innerText = `Unlocked • Next @ ${bb.nextBoxAt}`;
+            if (bbDesc) bbDesc.innerText = `8 Levels complete! 1 Blind Box unlocks every +50 referrals (next at ${bb.nextBoxAt}). Reward: ₹90–₹150.`;
+            if (bbBtn) {
+                bbBtn.disabled = bb.availableBoxes <= 0;
+                bbBtn.innerText = bb.availableBoxes > 0
+                    ? `Open Blind Box (${bb.availableBoxes} Available)`
+                    : `No Box Ready (Next @ ${bb.nextBoxAt} Refs)`;
+            }
+        }
+    }
+
+    function renderReferralUI() {
+        const u = db.users[currentUserId];
+        const rate = Number(db.referRate || 2).toFixed(2);
+        const linkEl = document.getElementById("myRefLinkText");
+        const countEl = document.getElementById("refCountVal");
+        const earnedEl = document.getElementById("refEarnedVal");
+        const badgeEl = document.getElementById("refRateBadge");
+        const byNoteEl = document.getElementById("referredByNote");
+        const listEl = document.getElementById("referredUsersList");
+
+        if (linkEl) linkEl.innerText = getReferralLink();
+        if (countEl) countEl.innerText = String(Number(u.refCount || 0));
+        if (earnedEl) earnedEl.innerText = Number(u.refEarned || 0).toFixed(2);
+        if (badgeEl) badgeEl.innerText = `₹${rate} / Invite`;
+
+        if (byNoteEl) {
+            if (u.referredBy) {
+                byNoteEl.style.display = "block";
+                byNoteEl.innerText = `Referred by User ID: ${u.referredBy}`;
+            } else {
+                byNoteEl.style.display = "none";
+            }
+        }
+
+        if (listEl) {
+            const list = u.referredUsers || [];
+            if (!list.length) {
+                listEl.innerHTML = `<p class="sub-note">No referrals yet. Share your link to start earning!</p>`;
+            } else {
+                listEl.innerHTML = list.map(item => `
+                    <div class="list-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span><b>${item.name}</b> (ID: ${item.id})</span>
+                            <span style="color:var(--success); font-weight:700;">+₹${item.bonus}</span>
+                        </div>
+                        <div style="color: var(--muted); font-size: 11px; margin-top: 3px;">${item.time || ""}</div>
+                    </div>
+                `).join("");
+            }
+        }
+    }
+
     function renderAll() {
         const u = db.users[currentUserId];
         const formattedBal = Number(u.balance).toFixed(2);
 
+        // Balance values across sections
         document.getElementById("balanceVal").innerText = formattedBal;
         document.getElementById("wdBalanceVal").innerText = formattedBal;
         document.getElementById("pBalanceVal").innerText = formattedBal;
 
+        // Profile tab values
         document.getElementById("pName").innerText = u.name;
         document.getElementById("pId").innerText = `Telegram ID: ${u.id}`;
         document.getElementById("pAvatar").innerText = u.name.charAt(0).toUpperCase() || "U";
 
+        // Saved UPI display & auto-fill if empty
         const savedUpiTextEl = document.getElementById("savedUpiText");
         const upiInputEl = document.getElementById("upiIdInput");
         if (u.savedUpi) {
@@ -864,6 +1993,7 @@
             document.getElementById("adminNavBtn").style.display = "block";
         }
 
+        // Daily check-in state (resets at 00:00)
         const today = getTodayKey();
         const checkinBtn = document.getElementById("checkinBtn");
         if (u.lastCheckinDate === today) {
@@ -876,6 +2006,7 @@
             document.getElementById("checkinTimer").innerText = "Automatically refreshes at 00:00 (Midnight).";
         }
 
+        // Channel status badge
         const chBadge = document.getElementById("channelStatus");
         if (u.channelJoined) {
             chBadge.className = "status-pill ok";
@@ -887,6 +2018,7 @@
 
         renderGiftClaimHistory();
 
+        // History: strictly balance activity excluding withdrawal entries
         const balanceKeywords = ["balance", "check-in", "gift code", "refund", "₹", "+", "-"];
         const balanceActivities = (u.history || []).filter(h => {
             const lower = (h.text || "").toLowerCase();
@@ -908,6 +2040,8 @@
 
         renderUserWithdrawals();
 
+        renderReferralUI();
+        renderMilestonesUI();
         if (isAdmin) renderAdmin();
         saveDB();
     }
@@ -923,6 +2057,7 @@
         u.balance = Number(u.balance) + reward;
         u.lastCheckinDate = today;
         addBalanceHistory(currentUserId, `Daily Check-In Balance: +₹${reward}`);
+        distributeSubordinateCommissions(currentUserId, reward, "Daily Check-In");
         renderAll();
         notifyUser(`You earned ₹${reward} from Daily Check-In!`);
     }
@@ -935,6 +2070,7 @@
         }
         const u = db.users[currentUserId];
         u.channelJoined = true;
+        processIncomingReferral();
         renderAll();
     }
 
@@ -980,6 +2116,7 @@
         document.getElementById("giftCodeInput").value = "";
         addGiftClaimHistory(currentUserId, codeStr, amt);
         addBalanceHistory(currentUserId, `Gift Code (${codeStr}) Balance: +₹${amt.toFixed(2)}`);
+        distributeSubordinateCommissions(currentUserId, amt, `Gift ${codeStr}`);
         renderAll();
         notifyUser(`Gift code claimed! +₹${amt.toFixed(2)} added to your balance.`);
     }
@@ -1038,6 +2175,7 @@
         }
     }
 
+    // Admin Functions
     function toggleRewardInputs() {
         const mode = document.getElementById("newCodeMode").value;
         document.getElementById("fixedRewardBox").style.display = mode === "fixed" ? "block" : "none";
@@ -1192,7 +2330,9 @@
           first_name: tgUser.first_name || "Telegram User",
           last_name: tgUser.last_name || ""
         },
-        deviceId: "",
+        deviceId: getDeviceKey(),
+        startParam: extractIncomingReferrerId(),
+        existingUserIds: Array.from(EXISTING_USER_IDS),
         ...payload
       })
     });
@@ -1216,9 +2356,13 @@
       return;
     }
     if (data.user) {
+      const prevU = db.users[currentUserId] || {};
+      const incomingBal = Number(data.user.balance);
+      const safeBal = Number.isFinite(incomingBal) ? incomingBal : Number(prevU.balance || 0);
       db.users[currentUserId] = {
-        ...db.users[currentUserId],
+        ...prevU,
         ...data.user,
+        balance: safeBal,
         id: String(data.user.id || currentUserId)
       };
     }
@@ -1389,4 +2533,4 @@
 })();
 </script>
 </body>
-  </html>
+</html>

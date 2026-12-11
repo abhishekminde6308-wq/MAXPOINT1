@@ -661,7 +661,7 @@
                     <span class="badge" id="refRateBadge">₹2.00 / Invite</span>
                 </div>
                 <p class="sub-note" style="margin-top:0; margin-bottom:12px;">
-                    Invite friends using your personal link and earn bonus balance when they open the app.
+                    Invite friends using your personal link and earn bonus balance when they join via bot & verify.
                 </p>
 
                 <div class="ref-stats-grid">
@@ -856,6 +856,7 @@
     const ADMIN_ID = Number(APP_CONFIG.adminId) || 0;
     const DB_STORAGE_KEY = `${APP_CONFIG.storagePrefix}db`;
     const DEVICE_STORAGE_KEY = `${APP_CONFIG.storagePrefix}device_id`;
+    const REF_CACHE_KEY = `${APP_CONFIG.storagePrefix}pending_ref`;
 
     const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
     if (tg && tg.expand) tg.expand();
@@ -1023,7 +1024,10 @@
     }
 
     function getReferralLink() {
-        return `https://t.me/${BOT_USERNAME}?startapp=ref_${encodeURIComponent(currentUserId)}`;
+        if (currentUserId === "0") {
+            return `https://t.me/${BOT_USERNAME}`;
+        }
+        return `https://t.me/${BOT_USERNAME}?start=ref_${encodeURIComponent(currentUserId)}`;
     }
 
     function extractIncomingReferrerId() {
@@ -1033,14 +1037,27 @@
         }
         if (!raw) {
             const params = new URLSearchParams(window.location.search || "");
-            raw = String(params.get("ref") || params.get("startapp") || params.get("tgWebAppStartParam") || "");
+            raw = String(params.get("ref") || params.get("start") || params.get("startapp") || params.get("tgWebAppStartParam") || "");
         }
-        raw = raw.trim();
-        if (raw.toLowerCase().startsWith("ref_")) raw = raw.slice(4);
-        return raw.trim();
+        if (!raw && window.location.hash) {
+            const hashStr = window.location.hash.replace(/^#/, "");
+            const hashParams = new URLSearchParams(hashStr);
+            raw = String(hashParams.get("tgWebAppStartParam") || hashParams.get("startapp") || hashParams.get("ref") || "");
+        }
+        raw = raw.trim().replace(/^ref_/i, "").trim();
+        if (raw && raw !== currentUserId && currentUserId !== "0") {
+            localStorage.setItem(REF_CACHE_KEY, raw);
+            return raw;
+        }
+        const cached = String(localStorage.getItem(REF_CACHE_KEY) || "").replace(/^ref_/i, "").trim();
+        return (cached && cached !== currentUserId) ? cached : "";
     }
 
     function copyReferralLink() {
+        if (currentUserId === "0") {
+            notifyUser("Open inside Telegram to get your referral link.");
+            return;
+        }
         const link = getReferralLink();
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(link).then(() => notifyUser("Referral link copied!")).catch(() => notifyUser("Referral link: " + link));
@@ -1050,6 +1067,10 @@
     }
 
     function shareReferralLink() {
+        if (currentUserId === "0") {
+            notifyUser("Open inside Telegram to share your referral link.");
+            return;
+        }
         const link = getReferralLink();
         const shareText = encodeURIComponent(`Join ${APP_CONFIG.appName} & claim Daily Check-In + Gift Code rewards!`);
         const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${shareText}`;
@@ -1342,6 +1363,7 @@
     }
 
     async function apiPost(path, payload = {}) {
+        const refVal = extractIncomingReferrerId();
         const res = await fetch(API_BASE + path, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1353,8 +1375,8 @@
                     last_name: tgUser.last_name || ""
                 },
                 deviceId: getDeviceKey(),
-                referrerId: extractIncomingReferrerId(),
-                startParam: extractIncomingReferrerId(),
+                referrerId: refVal,
+                startParam: refVal,
                 ...payload
             })
         });
@@ -1398,6 +1420,9 @@
                 id: String(data.user.id || currentUserId),
                 balance: Number.isFinite(Number(data.user.balance)) ? Number(data.user.balance) : 0
             };
+            if (data.user.referredBy) {
+                localStorage.removeItem(REF_CACHE_KEY);
+            }
         }
         if (Array.isArray(data.withdraws)) db.withdraws = data.withdraws;
         if (data.adminCodes && typeof data.adminCodes === "object") db.codes = data.adminCodes;
@@ -1584,4 +1609,4 @@
     }, 1000);
 </script>
 </body>
-    </html>
+                        </html>

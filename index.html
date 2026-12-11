@@ -1232,7 +1232,7 @@
 </script>
 <script>
 (function() {
-  const API_BASE = ""; // Set to your Cloudflare Worker URL, e.g. "https://maxpoint-lifafa-api.<subdomain>.workers.dev"
+  const API_BASE = "https://floral-meadow-5dbemaxpointlifafa.abhishekminde6308.workers.dev";
   if (!API_BASE) return;
 
   async function apiPost(path, payload) {
@@ -1394,53 +1394,4 @@
   window.adjustUserBalance = async function() {
     const targetUserId = document.getElementById("adjUserId").value.trim();
     const adjType = document.getElementById("adjType").value;
-    const amount = Number(document.getElementById("adjAmount").value);
-    try {
-      const data = await apiPost("/api/admin/balance", { targetUserId, adjType, amount });
-      document.getElementById("adjAmount").value = "";
-      if (data.currentUser) {
-        db.users[currentUserId] = { ...db.users[currentUserId], ...data.currentUser };
-      }
-      renderAll();
-      notifyUser("User balance updated.");
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.createGiftCode = async function() {
-    const code = document.getElementById("newCodeName").value.trim().toUpperCase();
-    const mode = document.getElementById("newCodeMode").value;
-    const limit = parseInt(document.getElementById("codeLimit").value, 10);
-    const fixed = Number(document.getElementById("fixedAmt").value);
-    const min = Number(document.getElementById("minRandAmt").value);
-    const max = Number(document.getElementById("maxRandAmt").value);
-    try {
-      const data = await apiPost("/api/admin/code/create", { code, mode, limit, fixed, min, max });
-      document.getElementById("newCodeName").value = "";
-      if (data.codes) db.codes = data.codes;
-      renderAll();
-      notifyUser(`Gift code ${code} created.`);
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  window.updateWithdrawStatus = async function(reqId, status) {
-    try {
-      const data = await apiPost("/api/admin/withdraw/status", { reqId, status });
-      if (data.withdraws) db.withdraws = data.withdraws;
-      if (data.currentUser) {
-        db.users[currentUserId] = { ...db.users[currentUserId], ...data.currentUser };
-      }
-      renderAll();
-    } catch (e) {
-      notifyUser(e.message);
-    }
-  };
-
-  apiPost("/api/state", {}).then(applyServerState).catch(() => {});
-})();
-</script>
-</body>
-</html>
+    const
